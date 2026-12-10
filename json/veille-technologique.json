@@ -1,68 +1,100 @@
 {
-  "domaines": [
+  "type": "Veille technologique",
+  "sujet": "Ransomwares : comment protéger une infrastructure virtualisée",
+  "problematique": "Les rançongiciels ne se contentent plus de chiffrer des postes : ils visent les hyperviseurs, les sauvegardes et les outils d'administration. Comment une petite infrastructure comme mon plot (Proxmox, Active Directory, GLPI, Zabbix) peut-elle résister à ce type d'attaque et redémarrer vite ?",
+  "motsCles": ["Rançongiciel", "Hyperviseur", "Sauvegarde immuable", "Active Directory", "Correctifs", "Supervision"],
+  "lienPlot": "Chaque article est relié à un élément de mon plot S3P2 : ce que la menace changerait chez moi et la mesure que j'en tire.",
+  "methode": {
+    "intro": "Une veille courte mais régulière, organisée en trois temps : collecter, trier, exploiter.",
+    "etapes": [
+      { "titre": "Collecter", "texte": "Flux RSS des avis CERT-FR et des sources ci-dessous regroupés dans un agrégateur, plus des alertes Google sur « ransomware », « Proxmox » et « GLPI vulnérabilité »." },
+      { "titre": "Trier", "texte": "Deux fois par semaine, je garde ce qui touche un logiciel de mon plot ou une technique d'attaque nouvelle. Je vérifie chaque information sur une source officielle (ANSSI, éditeur, CNIL) avant de la retenir." },
+      { "titre": "Exploiter", "texte": "Chaque article retenu est résumé ici avec ce qu'il implique pour mon infrastructure : correctif à appliquer, règle de pare-feu, sauvegarde à revoir." }
+    ],
+    "outils": ["Agrégateur RSS (Feedly)", "Alertes Google", "Avis et alertes CERT-FR", "Notes Obsidian"]
+  },
+  "sources": [
+    { "nom": "CERT-FR (ANSSI)", "url": "https://www.cert.ssi.gouv.fr/", "type": "Officielle", "pourquoi": "Avis de sécurité sur les logiciels que j'utilise et alertes d'exploitation." },
+    { "nom": "cyber.gouv.fr (ANSSI)", "url": "https://cyber.gouv.fr/", "type": "Officielle", "pourquoi": "Panorama annuel de la menace et guides d'hygiène." },
+    { "nom": "Cybermalveillance.gouv.fr", "url": "https://www.cybermalveillance.gouv.fr/", "type": "Officielle", "pourquoi": "Fiches réflexes et chiffres pour les petites structures." },
+    { "nom": "Securelist (Kaspersky)", "url": "https://securelist.com/", "type": "Éditeur", "pourquoi": "Analyses techniques détaillées d'incidents réels." },
+    { "nom": "CyberVeille", "url": "https://cyberveille.ch/", "type": "Agrégateur", "pourquoi": "Résumés en français des publications techniques." },
+    { "nom": "Le Monde Informatique", "url": "https://www.lemondeinformatique.fr/", "type": "Presse", "pourquoi": "Actualité IT française et retours sur les attaques." }
+  ],
+  "articles": [
     {
-      "titre": "Cybersécurité",
-      "description": "Veille sur les nouvelles menaces, vulnérabilités (CVE), ransomwares, et bonnes pratiques en sécurité informatique. Suivi des alertes de sécurité et des patchs critiques.",
-      "tags": ["Vulnérabilités", "Ransomware", "Zero-Day"],
-      "sources": [
-        "CERT-FR / ANSSI",
-        "CVE Details",
-        "Krebs on Security",
-        "SecurityWeek"
-      ],
-      "icone": "../images/aboutA1.svg"
+      "date": "2026-11-13",
+      "source": "Kaspersky / CyberVeille",
+      "titre": "BlackNevas : un rançongiciel déployé sur ESXi et vCenter par le plan d'administration",
+      "url": "https://cyberveille.ch/posts/2026-11-29-blacknevas-attaque-ransomware-contre-infrastructure-esxi-vcenter-via-le-plan-de-gestion/",
+      "resume": "Les attaquants sont restés une dizaine de jours dans le réseau. Ils ont profité d'un outil de supervision aux droits trop larges et d'un mot de passe root réutilisé sur plusieurs hôtes, ont détruit les sauvegardes, puis chiffré les hyperviseurs.",
+      "analyse": "Aucune faille de l'hyperviseur n'a été nécessaire : tout repose sur les accès d'administration. Chez moi, cela veut dire un mot de passe root différent par machine, un compte de supervision Zabbix en lecture seule et l'interface Proxmox joignable seulement depuis le LAN d'administration.",
+      "plot": "Proxmox · Zabbix",
+      "tags": ["Hyperviseur", "Identifiants", "Sauvegarde"]
     },
     {
-      "titre": "Cloud Computing & Infrastructure",
-      "sousTitre": "",
-      "description": "Surveillance des évolutions dans les technologies cloud (AWS, Azure, GCP), la conteneurisation et les architectures cloud-native.",
-      "tags": ["AWS", "Azure", "Kubernetes"],
-      "sources": [
-        "AWS Blog",
-        "Microsoft Azure Blog",
-        "Kubernetes Blog",
-        "DevOps.com"
-      ],
-      "icone": "../images/aboutA2.svg"
+      "date": "2026-11-06",
+      "source": "Kaspersky GERT / CyberVeille",
+      "titre": "Rançongiciel sur ESXi et Proxmox : deux incidents sans évasion de VM",
+      "url": "https://cyberveille.ch/posts/2026-11-29-ransomware-sur-esxi-et-proxmox-deux-incidents-analyses-par-kaspersky-gert/",
+      "resume": "Dans l'un des cas, l'attaquant a trouvé les identifiants root d'un Proxmox notés en clair sur le poste d'un administrateur, puis a arrêté et chiffré les VM depuis l'hyperviseur.",
+      "analyse": "Proxmox est désormais une cible au même titre que VMware. Les mots de passe doivent vivre dans un coffre (Vaultwarden, KeePass), jamais dans un fichier texte, et l'accès root doit passer par la double authentification (TOTP) disponible nativement dans Proxmox.",
+      "plot": "Proxmox · PC admin",
+      "tags": ["Hyperviseur", "Identifiants"]
     },
     {
-      "titre": "Réseaux & Systèmes",
-      "sousTitre": "",
-      "description": "Actualités sur les protocoles réseau, l'administration système, les nouvelles technologies réseau et l'évolution des standards (IPv6, 5G, Wi-Fi 7).",
-      "tags": ["5G", "IPv6", "SD-WAN"],
-      "sources": [
-        "Cisco Blog",
-        "Network World",
-        "Linux Foundation",
-        "Red Hat Blog"
-      ],
-      "icone": "../images/aboutA3.svg"
+      "date": "2026-11-17",
+      "source": "CERT-FR",
+      "titre": "CERTFR-2026-AVI-1548 : vulnérabilité dans GLPI",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1548",
+      "resume": "Une faille permet de porter atteinte à l'intégrité des données. Elle touche GLPI 12.0.x avant 12.0.1 et les versions antérieures à 11.0.12.",
+      "analyse": "GLPI a fait l'objet de nombreux avis du CERT-FR en 2026. Mon serveur GLPI doit suivre les versions correctives, et n'être joignable que depuis le réseau interne : il n'a rien à faire exposé sur le WAN.",
+      "plot": "SRV-GLPI",
+      "tags": ["Correctifs", "GLPI"]
     },
     {
-      "titre": "Intelligence Artificielle & Automatisation",
-      "sousTitre": "",
-      "description": "Suivi des avancées en IA, machine learning, et automatisation IT (Infrastructure as Code, automatisation réseau).",
-      "tags": ["IA", "Machine Learning", "Automatisation"],
-      "sources": [
-        "OpenAI Blog",
-        "Towards Data Science",
-        "Automation Anywhere",
-        "Ansible Blog"
-      ],
-      "icone": "../images/aboutA2.svg"
+      "date": "2026-03-12",
+      "source": "CERT-FR",
+      "titre": "CERTFR-2026-AVI-0275 : exécution de code à distance dans GLPI",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0275/",
+      "resume": "La CVE-2026-22248 permet d'exécuter du code arbitraire à distance sur GLPI 11.0.x avant 11.0.5.",
+      "analyse": "Une exécution de code sur l'outil de gestion de parc donne accès à l'inventaire complet de l'entreprise, idéal pour préparer une attaque. C'est l'avis qui m'a fait mettre en place un abonnement aux avis CERT-FR filtré sur mes logiciels.",
+      "plot": "SRV-GLPI",
+      "tags": ["Correctifs", "GLPI"]
     },
     {
-      "titre": "Développement & Nouvelles Technologies",
-      "sousTitre": "",
-      "description": "Veille sur les nouveaux langages, frameworks, et tendances du développement web et logiciel.",
-      "tags": ["JavaScript", "Python", "Rust"],
-      "sources": [
-        "Dev.to",
-        "Stack Overflow Blog",
-        "GitHub Blog",
-        "Mozilla Developer"
-      ],
-      "icone": "../images/aboutA1.svg"
+      "date": "2026-03-11",
+      "source": "ANSSI",
+      "titre": "Panorama de la cybermenace 2025 : la France toujours sous pression",
+      "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/",
+      "resume": "Le rapport annuel de l'ANSSI fait le bilan de 2025. Le rançongiciel reste une menace majeure, le vol de données prend une place croissante dans l'extorsion, et la frontière entre groupes criminels et acteurs étatiques devient floue.",
+      "analyse": "Le chiffrement n'est plus la seule menace : même avec de bonnes sauvegardes, des données volées peuvent être publiées. Il faut donc aussi détecter l'exfiltration (volumes sortants anormaux remontés par pfSense et Zabbix).",
+      "plot": "pfSense · Zabbix",
+      "tags": ["Panorama", "Exfiltration"]
+    },
+    {
+      "date": "2026-11-23",
+      "source": "FrenchBreaches",
+      "titre": "CHU de Bordeaux : fuite de données revendiquée, près de 4 millions de patients concernés",
+      "url": "https://frenchbreaches.com/alertes/chu-de-bordeaux-rw_WTJoMUxXSnZjbVJsWVhWNExtWnlRRk5qWVhKc1pYUjBaM0p2ZFhB",
+      "resume": "L'établissement a détecté l'intrusion le 23 novembre 2026. Un groupe criminel revendique le vol de plusieurs centaines de gigaoctets ; l'hôpital confirme une fuite massive de données de santé.",
+      "analyse": "Exemple concret de l'extorsion par vol de données décrite par l'ANSSI, dans un secteur où l'interruption de service a un impact direct sur les personnes. Le segmenter en VLAN et filtrer les flux entre eux, comme sur mon plot, limite la portée d'une intrusion.",
+      "plot": "VLAN · pfSense",
+      "tags": ["Incident", "Exfiltration"]
     }
-  ]
+  ],
+  "synthese": {
+    "constats": [
+      "Les attaquants entrent surtout avec des identifiants volés ou mal protégés, pas grâce à des failles exotiques.",
+      "Ils ciblent l'hyperviseur et les sauvegardes en premier, pour empêcher toute restauration.",
+      "Le vol de données devient aussi important que le chiffrement dans le chantage.",
+      "Les logiciels d'administration (GLPI, supervision) sont régulièrement corrigés : rester à jour est indispensable."
+    ],
+    "mesures": [
+      { "titre": "Sauvegarde 3-2-1 hors ligne", "texte": "Trois copies, deux supports, une hors site et non modifiable (Proxmox Backup Server avec une copie isolée)." },
+      { "titre": "Comptes d'administration", "texte": "Mot de passe unique par machine, coffre-fort de mots de passe, double authentification sur Proxmox et pfSense." },
+      { "titre": "Cloisonnement", "texte": "Interfaces d'administration seulement depuis le LAN d'admin ou le VPN, DMZ séparée, flux inter-VLAN filtrés." },
+      { "titre": "Correctifs et supervision", "texte": "Avis CERT-FR suivis pour chaque logiciel du plot, Zabbix pour détecter les arrêts de service et les volumes réseau anormaux." }
+    ]
+  }
 }

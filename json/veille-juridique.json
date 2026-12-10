@@ -1,22 +1,97 @@
 {
-  "domaines": [
+  "type": "Veille juridique",
+  "sujet": "Cybersécurité : ce que la loi impose désormais aux organisations",
+  "problematique": "Entre le RGPD, la directive NIS 2 et le Cyber Resilience Act, la sécurité informatique devient une obligation légale avec des sanctions. Qu'est-ce qui change concrètement pour l'administrateur systèmes et réseaux qui gère l'infrastructure ?",
+  "motsCles": ["RGPD", "NIS 2", "Loi Résilience", "Cyber Resilience Act", "CNIL", "Notification d'incident"],
+  "lienPlot": "Pour chaque texte, je note l'obligation et ce que je dois mettre en place techniquement.",
+  "methode": {
+    "intro": "Je suis les textes à la source (journaux officiels, autorités) et je vérifie les commentaires de juristes avant de les reprendre.",
+    "etapes": [
+      { "titre": "Collecter", "texte": "Lettre d'information de la CNIL, pages de suivi de l'Assemblée nationale et du Sénat, actualités de l'ANSSI et alertes Google sur « NIS 2 » et « Cyber Resilience Act »." },
+      { "titre": "Vérifier", "texte": "Chaque information est confirmée sur le texte officiel (Légifrance, EUR-Lex) ou sur le site de l'autorité concernée." },
+      { "titre": "Traduire en actions", "texte": "Pour chaque évolution, je note ce qu'elle impose côté technique : journalisation, chiffrement, procédure de notification, mots de passe." }
+    ],
+    "outils": ["Lettre de la CNIL", "Légifrance / EUR-Lex", "Suivi des textes de l'Assemblée", "Alertes Google"]
+  },
+  "sources": [
+    { "nom": "CNIL", "url": "https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil", "type": "Officielle", "pourquoi": "Sanctions publiées : elles montrent ce qui est réellement reproché aux entreprises." },
+    { "nom": "Légifrance", "url": "https://www.legifrance.gouv.fr/", "type": "Officielle", "pourquoi": "Textes de loi et délibérations de la CNIL." },
+    { "nom": "EUR-Lex", "url": "https://eur-lex.europa.eu/", "type": "Officielle", "pourquoi": "Textes européens (RGPD, NIS 2, Cyber Resilience Act)." },
+    { "nom": "cyber.gouv.fr (ANSSI)", "url": "https://cyber.gouv.fr/", "type": "Officielle", "pourquoi": "Mise en œuvre de NIS 2 en France." },
+    { "nom": "Leto Legal", "url": "https://www.leto.legal/", "type": "Juristes", "pourquoi": "Explications claires sur l'avancement des textes." }
+  ],
+  "articles": [
     {
-      "titre": "RGPD & Données personnelles",
-      "description": "Suivi des obligations de collecte, conservation, sécurité et droits des personnes.",
-      "sources": ["CNIL", "EDPB", "Textes européens"],
-      "icone": "../images/aboutA1.svg"
+      "date": "2026-11-17",
+      "source": "Leto Legal",
+      "titre": "Loi Résilience (NIS 2) : adoptée à l'Assemblée nationale par 464 voix contre 64",
+      "url": "https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026",
+      "resume": "Le projet de loi qui transpose NIS 2 en France (ainsi que DORA et la directive sur la résilience des entités critiques) a été voté en première lecture. Les députés ont ajouté une préférence pour les prestataires qualifiés par l'ANSSI et un guichet unique de déclaration des incidents. Le texte doit encore être définitivement adopté puis complété par des décrets.",
+      "analyse": "NIS 2 va concerner des milliers d'entités « essentielles » et « importantes » (collectivités, santé, industrie, prestataires numériques). Pour l'administrateur : analyse de risques, gestion des correctifs, sauvegardes testées, double authentification et capacité à déclarer un incident rapidement.",
+      "plot": "Toute l'infrastructure",
+      "tags": ["NIS 2", "En cours"]
     },
     {
-      "titre": "Cybersécurité & Réglementation",
-      "description": "Veille sur NIS2, les obligations de notification d'incidents et les mesures de sécurité.",
-      "sources": ["ANSSI", "EUR-Lex", "Institutions nationales"],
-      "icone": "../images/aboutA2.svg"
+      "date": "2026-11-18",
+      "source": "CNIL",
+      "titre": "Mots de passe conservés en clair : 5 millions d'euros d'amende",
+      "url": "https://www.cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros",
+      "resume": "Par une délibération du 12 novembre 2026 (SAN-2026-016), la CNIL sanctionne une société qui conservait les mots de passe de ses clients en clair et gardait des données trop longtemps.",
+      "analyse": "Stocker un mot de passe en clair est une faute au sens de l'article 32 du RGPD. Une application doit les hacher avec un algorithme adapté (bcrypt, Argon2). Je vérifie ce point sur les applications que je déploie, et j'applique des durées de conservation.",
+      "plot": "Serveurs web DMZ",
+      "tags": ["RGPD", "Sanction", "Mots de passe"]
     },
     {
-      "titre": "Contrats & Responsabilités IT",
-      "description": "Suivi des clauses contractuelles : SLA, sous-traitance, responsabilité et conservation des preuves.",
-      "sources": ["Jurisprudence", "Doctrine", "Guides pratiques"],
-      "icone": "../images/aboutA3.svg"
+      "date": "2026-09-11",
+      "source": "Cyber Resilience Act",
+      "titre": "Cyber Resilience Act : l'obligation de signalement des vulnérabilités s'applique",
+      "url": "https://cyberresilienceacte.fr/",
+      "resume": "Depuis le 11 septembre 2026, les fabricants de produits numériques vendus dans l'UE doivent signaler les vulnérabilités activement exploitées et les incidents graves via la plateforme unique de l'ENISA, avec une première alerte sous 24 heures. Le reste du règlement (sécurité dès la conception, marquage CE) s'applique au 11 décembre 2027.",
+      "analyse": "Côté client, cela veut dire des alertes de sécurité plus rapides de la part des éditeurs et constructeurs (switchs, bornes, logiciels). C'est une raison de plus de tenir un inventaire à jour (GLPI) pour savoir vite si on est concerné.",
+      "plot": "SRV-GLPI · équipements réseau",
+      "tags": ["CRA", "Vulnérabilités"]
+    },
+    {
+      "date": "2026-01-13",
+      "source": "CNIL",
+      "titre": "Violation de données : 42 millions d'euros d'amende pour Free Mobile et Free",
+      "url": "https://www.cnil.fr/fr/sanction-free-2026",
+      "resume": "Après la fuite de données d'abonnés, la CNIL inflige 27 millions d'euros à Free Mobile et 15 millions à Free : les mesures de sécurité n'étaient pas à la hauteur du volume et de la sensibilité des données.",
+      "analyse": "La CNIL juge les moyens mis en place (authentification des accès, détection des comportements anormaux, journalisation) et pas seulement l'attaque. Les journaux et la supervision deviennent des preuves de conformité.",
+      "plot": "Zabbix · journalisation",
+      "tags": ["RGPD", "Sanction", "Fuite"]
+    },
+    {
+      "date": "2026-03-11",
+      "source": "ANSSI",
+      "titre": "Panorama de la cybermenace 2025",
+      "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/",
+      "resume": "L'état de la menace en France publié par l'ANSSI, qui justifie le renforcement du cadre légal (NIS 2) et sert de référence aux autorités.",
+      "analyse": "Le lien entre veille technique et veille juridique : les obligations légales découlent directement de la hausse des attaques observées.",
+      "plot": "—",
+      "tags": ["NIS 2", "Contexte"]
     }
-  ]
+  ],
+  "frise": [
+    { "date": "25 mai 2018", "texte": "Entrée en application du RGPD" },
+    { "date": "16 janv. 2023", "texte": "Entrée en vigueur de la directive NIS 2" },
+    { "date": "10 déc. 2024", "texte": "Entrée en vigueur du Cyber Resilience Act" },
+    { "date": "11 sept. 2026", "texte": "CRA : signalement des vulnérabilités exploitées" },
+    { "date": "17 nov. 2026", "texte": "Loi Résilience adoptée en 1re lecture à l'Assemblée" },
+    { "date": "11 déc. 2027", "texte": "CRA : application complète" }
+  ],
+  "synthese": {
+    "constats": [
+      "La sécurité informatique n'est plus seulement une bonne pratique : c'est une obligation légale contrôlée et sanctionnée.",
+      "La CNIL sanctionne le manque de moyens (mots de passe, journalisation, détection), même quand l'entreprise est victime.",
+      "NIS 2 va élargir fortement le nombre d'organisations soumises à des obligations de cybersécurité en France.",
+      "Les délais de déclaration sont courts (24 h pour une première alerte) : il faut une procédure prête à l'avance."
+    ],
+    "mesures": [
+      { "titre": "Journaliser", "texte": "Conserver les journaux d'accès et d'administration, centralisés et horodatés : ils prouvent la conformité et aident l'enquête." },
+      { "titre": "Protéger les accès", "texte": "Mots de passe hachés, double authentification pour les comptes d'administration, droits minimums." },
+      { "titre": "Inventorier", "texte": "Un parc à jour dans GLPI pour savoir immédiatement quels équipements sont concernés par une alerte." },
+      { "titre": "Préparer la déclaration", "texte": "Une fiche réflexe : qui prévenir (CNIL sous 72 h, ANSSI), quelles informations collecter, comment isoler." }
+    ]
+  }
 }

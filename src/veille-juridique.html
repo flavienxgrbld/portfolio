@@ -9,17 +9,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Cache-Control" content="no-siteapp" />
 <meta name="keywords" content="veille juridique, RGPD, conformité, cybersécurité, Flavien GARIBALDI" />
-<meta name="description" content="Veille juridique de Flavien GARIBALDI sur la conformité numérique, le RGPD et la cybersécurité" />
+<meta name="description" content="Veille juridique de Flavien GARIBALDI : RGPD, NIS 2 (loi Résilience) et Cyber Resilience Act, articles datés et analysés." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content="Portfolio Flavien GARIBALDI" />
 <meta property="og:title" content="Veille Juridique - PORTFOLIO Flavien GARIBALDI" />
-<meta property="og:description" content="Veille juridique sur la conformité numérique, le RGPD et la cybersécurité" />
+<meta property="og:description" content="Veille juridique de Flavien GARIBALDI : RGPD, NIS 2 (loi Résilience) et Cyber Resilience Act, articles datés et analysés." />
 <meta property="og:url" content="https://flavienxgrbld.github.io/portfolio/src/veille-juridique.html" />
 <meta property="og:image" content="https://flavienxgrbld.github.io/portfolio/images/logo10.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Veille Juridique - PORTFOLIO Flavien GARIBALDI" />
-<meta name="twitter:description" content="Veille juridique sur la conformité numérique, le RGPD et la cybersécurité" />
+<meta name="twitter:description" content="Veille juridique de Flavien GARIBALDI : RGPD, NIS 2 (loi Résilience) et Cyber Resilience Act, articles datés et analysés." />
 <meta name="twitter:image" content="https://flavienxgrbld.github.io/portfolio/images/logo10.png" />
 <title>Veille Juridique - PORTFOLIO Flavien GARIBALDI</title>
 <link rel="canonical" href="https://flavienxgrbld.github.io/portfolio/src/veille-juridique.html" />
@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../css/improvements.css">
 <script src="../js/jquery-3.6.3.min.js" type="text/javascript" charset="utf-8" defer></script>
 <script src="../js/konami.js" defer></script>
+<link rel="stylesheet" href="../css/veille.css?v=1">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -73,24 +74,15 @@
         <div class="container clearfix wow fadeInUp1">
             <div class="text-l fl">
                 <div class="title font80"><span>VEILLE JURIDIQUE</span></div>
-                <div class="title-a font18 colorWhite">Conformité numérique, protection des données et obligations légales IT</div>
+                <div class="title-a font18 colorWhite">RGPD, NIS 2 et Cyber Resilience Act : les obligations de cybersécurité</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="aboutA section-gradient-1">
-    <div class="container">
-        <div class="Titletotal Titletotalc wow fadeInUp1">
-            <div class="treetop font16 colorWhite">THÈMES SUIVIS</div>
-            <div class="subject font66 colorWhite"><div class="t2">CADRE LÉGAL <br>& CONFORMITÉ</div></div>
-        </div>
-
-        <ul id="veille-juridique-domaines" class="clearfix wow fadeInUp1 dynamic-grid-lg">
-        </ul>
-    </div>
+<div class="v-wrap" id="veille" data-src="../json/veille-juridique.json" aria-live="polite">
+    <p class="v-lead">Chargement de la veille…</p>
 </div>
-
 </main>
 <footer>
 <div class="footer">
@@ -144,6 +136,6 @@
 
 <button class="backTop" aria-label="Retour en haut de la page" title="Retour en haut"></button>
 <script src="../js/main.js?v=1.2" type="text/javascript" charset="utf-8" defer></script>
-<script src="../js/veille-juridique-loader.js" defer></script>
+<script src="../js/veille.js?v=1" defer></script>
 </body>
 </html>

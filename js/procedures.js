@@ -5,7 +5,26 @@
     var GITHUB_OWNER = 'flavienxgrbld';
     var GITHUB_REPO = 'procedures';
 
+    // Strict nécessaire : seules ces procédures sont affichées (dans cet ordre).
+    // Le cache contient tout le dépôt ; le reste est volontairement masqué.
+    var SELECTION = [
+        { name: 'PROXMOX',   title: 'Proxmox VE',  cat: 'Services du plot' },
+        { name: 'GLPI',      title: 'GLPI',        cat: 'Services du plot' },
+        { name: 'ZABBIX',    title: 'Zabbix',      cat: 'Services du plot' },
+        { name: 'artica',    title: 'Artica',      cat: 'Services du plot' },
+        { name: 'xivo',      title: 'XiVO',        cat: 'Services du plot' },
+        { name: 'openvpn',   title: 'OpenVPN',     cat: 'Sécurité & réseau' },
+        { name: 'wireguard', title: 'WireGuard',   cat: 'Sécurité & réseau' },
+        { name: 'fail2ban',  title: 'Fail2ban',    cat: 'Sécurité & réseau' },
+        { name: 'haproxy',   title: 'HAProxy',     cat: 'Sécurité & réseau' },
+        { name: 'nginx',     title: 'Nginx',       cat: 'Sécurité & réseau' },
+        { name: 'docker',    title: 'Docker',      cat: 'Sécurité & réseau' }
+    ];
+    var SELECTION_BY_NAME = {};
+    SELECTION.forEach(function(s, i) { s.order = i; SELECTION_BY_NAME[s.name] = s; });
+
     function formatProcedureName(name) {
+        if (SELECTION_BY_NAME[name]) return SELECTION_BY_NAME[name].title;
         return name
             .replace(/\.[^/.]+$/, '')
             .replace(/[-_]/g, ' ')
@@ -13,11 +32,11 @@
     }
 
     function sortProcedureItems(a, b) {
-        return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
+        return SELECTION_BY_NAME[a.name].order - SELECTION_BY_NAME[b.name].order;
     }
 
     function getProcedureTypeLabel(item) {
-        return item.type === 'dir' ? 'Dossier' : 'Fichier';
+        return (SELECTION_BY_NAME[item.name] || {}).cat || (item.type === 'dir' ? 'Dossier' : 'Fichier');
     }
 
     function extractDescription(markdownText) {
@@ -93,7 +112,7 @@
 
         var meta = document.createElement('p');
         meta.className = 'procedure-card-meta';
-        meta.textContent = item.type === 'dir' ? 'Documentation complète' : 'Document technique';
+        meta.textContent = "Procédure d'installation + script";
 
         var description = document.createElement('p');
         description.className = 'procedure-card-description';
@@ -148,7 +167,7 @@
         var normalizedQuery = query.trim().toLowerCase();
         var filteredItems = items.filter(function(item) {
             if (!normalizedQuery) return true;
-            var searchable = [item.name, formatProcedureName(item.name)].join(' ').toLowerCase();
+            var searchable = [item.name, formatProcedureName(item.name), getProcedureTypeLabel(item)].join(' ').toLowerCase();
             return searchable.indexOf(normalizedQuery) !== -1;
         });
 
@@ -194,8 +213,7 @@
             var items = await response.json();
             var visibleItems = items
                 .filter(function(item) {
-                    if (item.type === 'dir') return true;
-                    return /\.(md|pdf|doc|docx|txt)$/i.test(item.name);
+                    return item.type === 'dir' && SELECTION_BY_NAME.hasOwnProperty(item.name);
                 })
                 .sort(sortProcedureItems);
 

@@ -105,6 +105,8 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
 .s3d-page .s3d-label:hover, .s3d-page .s3d-label.is-hover { border-color: var(--c) !important; transform: translateY(-2px); }
 .s3d-page .s3d-label.is-selected { border-color: var(--c) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent) !important; }
 .s3d-label.is-dim { opacity: .3; }
+.s3d-page .s3d-label .s3d-label-ip { font: 11px/1.2 ui-monospace, Consolas, monospace; color: #475569 !important; padding-left: .35rem; border-left: 1px solid #e2e8f0; }
+.s3d-page .s3d-info-ip { font: 13px/1.4 ui-monospace, Consolas, monospace; color: #1d4ed8 !important; margin: -.2rem 0 .6rem; }
 .s3d-label:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 .s3d-zone-label {
   color: var(--c) !important; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
@@ -224,6 +226,7 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
   .s3d-info { top: auto; bottom: .7rem; left: .7rem; right: .7rem; width: auto; max-height: calc(100% - 1.4rem); overflow-y: auto; }
   .s3d-free-hint { bottom: 3.6rem; }
   .s3d-page .s3d-label { font-size: 11px; padding: .22rem .55rem; }
+  .s3d-page .s3d-label .s3d-label-ip { display: none; }
   .s3d-zone-label { display: none; }
 }
 

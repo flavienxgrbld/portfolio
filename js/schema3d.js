@@ -311,6 +311,7 @@ function createScene(mount, model) {
     lab.style.setProperty('--c', n.color);
     lab.appendChild(el('i'));
     lab.appendChild(document.createTextNode(n.label));
+    if (n.ip) lab.appendChild(el('span', 's3d-label-ip', n.ip));
     lab.dataset.node = n.id;
     const obj = new CSS2DObject(lab);
     obj.position.set(0, built.height + 0.7, 0);
@@ -597,6 +598,8 @@ function setupUi(model, api) {
     info.style.setProperty('--c', n.color);
     info.querySelector('.s3d-info-type').textContent = n.typeInfo.label;
     info.querySelector('.s3d-info-name').textContent = n.label;
+    const ipEl = info.querySelector('.s3d-info-ip');
+    if (ipEl) { ipEl.textContent = n.ip || ''; ipEl.hidden = !n.ip; }
     info.querySelector('.s3d-info-role').textContent = n.role || '';
     const zone = model.zoneById[n.zone];
     info.querySelector('.s3d-info-zone').textContent = zone ? zone.label : '';
