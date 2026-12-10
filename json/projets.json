@@ -1,6 +1,41 @@
 [
   {
     "icone": "../images/aboutA3.svg",
+    "titre": "Homelab Proxmox & sauvegardes",
+    "description": "Hyperviseur Proxmox VE hébergeant une dizaine de machines virtuelles (disques en miroir), sauvegarde quotidienne sur Proxmox Backup Server, pare-feu OPNsense, switchs HPE administrables et supervision SNMP du réseau.",
+    "tags": ["Proxmox", "PBS", "OPNsense", "SNMP"],
+    "couleur": "#1d4ed8"
+  },
+  {
+    "icone": "../images/aboutA2.svg",
+    "titre": "Serveur de jeu GTA RP (FiveM)",
+    "description": "Hébergement et administration d'un serveur communautaire FiveM (Qbox) : panneau d'administration web avec double authentification, bot Discord unique remplaçant plusieurs bots, outil web de suivi des tests et des crashs.",
+    "tags": ["FiveM", "Lua", "Docker", "Discord"],
+    "couleur": "#1d4ed8"
+  },
+  {
+    "icone": "../images/aboutA1.svg",
+    "titre": "Domotique Home Assistant",
+    "description": "Serveur Home Assistant sous Docker (Ubuntu) avec réseau Zigbee (ZHA) et tableaux de bord de supervision de l'infrastructure (Proxmox, Prometheus).",
+    "tags": ["Home Assistant", "Docker", "Zigbee", "Prometheus"],
+    "couleur": "#1d4ed8"
+  },
+  {
+    "icone": "../images/aboutA3.svg",
+    "titre": "Téléphonie IP XiVO",
+    "description": "Mise en place d'un serveur de téléphonie IP XiVO avec poste Yealink alimenté en PoE.",
+    "tags": ["VoIP", "XiVO", "SIP", "PoE"],
+    "couleur": "#1d4ed8"
+  },
+  {
+    "icone": "../images/aboutA2.svg",
+    "titre": "Synchronisation de notes auto-hébergée",
+    "description": "Base CouchDB auto-hébergée pour synchroniser des notes Obsidian entre PC et téléphone, publiée derrière un reverse proxy HTTPS avec sauvegarde quotidienne.",
+    "tags": ["CouchDB", "Obsidian", "Reverse proxy", "Backup"],
+    "couleur": "#1d4ed8"
+  },
+  {
+    "icone": "../images/aboutA3.svg",
     "titre": "Infrastructure Réseau d'Entreprise",
     "description": "Mise en place d'une infrastructure réseau complète avec VLAN, routage inter-VLAN et serveur DHCP pour une entreprise fictive.",
     "tags": ["Cisco", "VLAN", "Routage"],
@@ -36,45 +71,9 @@
   },
   {
     "icone": "../images/aboutA2.svg",
-    "titre": "Virtualisation & Cloud",
-    "description": "Déploiement d'un environnement virtualisé avec gestion des machines virtuelles et allocation des ressources.",
-    "tags": ["VMware", "Hyper-V"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA1.svg",
-    "titre": "Portfolio Personnel",
-    "description": "Création de ce portfolio pour présenter mes compétences, projets et veilles technologiques.",
-    "tags": ["HTML/CSS", "JavaScript"],
-    "couleur": "#1d4ed8",
-    "lien": "https://flavienxgrbld.github.io/portfolio"
-  },
-  {
-    "icone": "../images/aboutA3.svg",
-    "titre": "Automatisation de Tâches",
-    "description": "Développement de scripts pour automatiser des tâches répétitives et améliorer l'efficacité opérationnelle.",
-    "tags": ["Shell", "PowerShell", "n8n"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
     "titre": "Création d'un Cloud Personnel",
     "description": "Mise en place d'un cloud privé avec Nextcloud pour le stockage et le partage sécurisé de fichiers.",
     "tags": ["Cloud", "SN", "Nextcloud"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Serveur Zabbix Linux",
-    "description": "Installation et configuration d'un serveur de surveillance Zabbix sous Linux.",
-    "tags": ["Linux", "Zabbix"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Service de streaming Jellyfin",
-    "description": "Installation et configuration d'un serveur de streaming Jellyfin sous Linux pour la diffusion de médias",
-    "tags": ["Linux", "Jellyfin"],
     "couleur": "#1d4ed8"
   },
   {
@@ -86,17 +85,18 @@
   },
   {
     "icone": "../images/aboutA2.svg",
-    "titre": "Création d'un hébergeur local de serveur de jeux",
-    "description": "Développement de scripts pour automatiser l'installation et la configuration de services.",
-    "tags": ["hosting", "pelican"],
+    "titre": "Hébergeur local de serveurs de jeux",
+    "description": "Déploiement du panneau Pelican et de ses nœuds pour créer, héberger et administrer des serveurs de jeux en conteneurs Docker.",
+    "tags": ["Hosting", "Pelican", "Docker"],
     "couleur": "#1d4ed8",
     "lien": "https://panel.skyvault.ovh/"
   },
   {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Création d'un systeme d'API de signature electronique",
-    "description": "Développement d'un systeme de signature electronique avec l'API de documenso '",
-    "tags": ["signature", "API"],
-    "couleur": "#1d4ed8"
+    "icone": "../images/aboutA1.svg",
+    "titre": "Portfolio Personnel",
+    "description": "Création de ce portfolio pour présenter mes compétences, projets et veilles technologiques.",
+    "tags": ["HTML/CSS", "JavaScript"],
+    "couleur": "#1d4ed8",
+    "lien": "https://flavienxgrbld.github.io/portfolio"
   }
 ]
