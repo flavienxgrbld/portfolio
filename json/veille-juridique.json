@@ -1,97 +1,135 @@
 {
   "type": "Veille juridique",
-  "sujet": "Cybersécurité : ce que la loi impose désormais aux organisations",
-  "problematique": "Entre le RGPD, la directive NIS 2 et le Cyber Resilience Act, la sécurité informatique devient une obligation légale avec des sanctions. Qu'est-ce qui change concrètement pour l'administrateur systèmes et réseaux qui gère l'infrastructure ?",
-  "motsCles": ["RGPD", "NIS 2", "Loi Résilience", "Cyber Resilience Act", "CNIL", "Notification d'incident"],
-  "lienPlot": "Pour chaque texte, je note l'obligation et ce que je dois mettre en place techniquement.",
-  "methode": {
-    "intro": "Je suis les textes à la source (journaux officiels, autorités) et je vérifie les commentaires de juristes avant de les reprendre.",
-    "etapes": [
-      { "titre": "Collecter", "texte": "Lettre d'information de la CNIL, pages de suivi de l'Assemblée nationale et du Sénat, actualités de l'ANSSI et alertes Google sur « NIS 2 » et « Cyber Resilience Act »." },
-      { "titre": "Vérifier", "texte": "Chaque information est confirmée sur le texte officiel (Légifrance, EUR-Lex) ou sur le site de l'autorité concernée." },
-      { "titre": "Traduire en actions", "texte": "Pour chaque évolution, je note ce qu'elle impose côté technique : journalisation, chiffrement, procédure de notification, mots de passe." }
-    ],
-    "outils": ["Lettre de la CNIL", "Légifrance / EUR-Lex", "Suivi des textes de l'Assemblée", "Alertes Google"]
-  },
-  "sources": [
-    { "nom": "CNIL", "url": "https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil", "type": "Officielle", "pourquoi": "Sanctions publiées : elles montrent ce qui est réellement reproché aux entreprises." },
-    { "nom": "Légifrance", "url": "https://www.legifrance.gouv.fr/", "type": "Officielle", "pourquoi": "Textes de loi et délibérations de la CNIL." },
-    { "nom": "EUR-Lex", "url": "https://eur-lex.europa.eu/", "type": "Officielle", "pourquoi": "Textes européens (RGPD, NIS 2, Cyber Resilience Act)." },
-    { "nom": "cyber.gouv.fr (ANSSI)", "url": "https://cyber.gouv.fr/", "type": "Officielle", "pourquoi": "Mise en œuvre de NIS 2 en France." },
-    { "nom": "Leto Legal", "url": "https://www.leto.legal/", "type": "Juristes", "pourquoi": "Explications claires sur l'avancement des textes." }
-  ],
-  "articles": [
+  "sujet": "NIS 2 et la loi Résilience",
+  "accroche": "Avec NIS 2, la cybersécurité devient une obligation légale pour des milliers d'organisations françaises, avec des contrôles, des délais de déclaration et des amendes. Sa transposition en France, la loi Résilience, est en cours d'adoption.",
+  "problematique": "Que va imposer la directive NIS 2, qui sera concerné en France, et qu'est-ce que cela change concrètement dans le travail d'un administrateur systèmes et réseaux ?",
+  "motsCles": ["Directive NIS 2", "Loi Résilience", "ANSSI", "Déclaration d'incident", "Sanctions"],
+  "chapitres": [
     {
-      "date": "2026-11-17",
-      "source": "Leto Legal",
-      "titre": "Loi Résilience (NIS 2) : adoptée à l'Assemblée nationale par 464 voix contre 64",
-      "url": "https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026",
-      "resume": "Le projet de loi qui transpose NIS 2 en France (ainsi que DORA et la directive sur la résilience des entités critiques) a été voté en première lecture. Les députés ont ajouté une préférence pour les prestataires qualifiés par l'ANSSI et un guichet unique de déclaration des incidents. Le texte doit encore être définitivement adopté puis complété par des décrets.",
-      "analyse": "NIS 2 va concerner des milliers d'entités « essentielles » et « importantes » (collectivités, santé, industrie, prestataires numériques). Pour l'administrateur : analyse de risques, gestion des correctifs, sauvegardes testées, double authentification et capacité à déclarer un incident rapidement.",
-      "plot": "Toute l'infrastructure",
-      "tags": ["NIS 2", "En cours"]
+      "id": "pourquoi",
+      "eyebrow": "01 · Contexte",
+      "titre": "Pourquoi ce sujet",
+      "blocs": [
+        { "type": "p", "text": "La première directive NIS (2016) ne visait en France que quelques centaines d'« opérateurs de services essentiels ». NIS 2 change d'échelle : elle couvre 18 secteurs, les entreprises de taille moyenne et une partie des administrations. L'ANSSI parle de plus de 10 000 entités concernées, et certaines estimations vont bien au-delà." },
+        { "type": "p", "text": "Pour un technicien SISR, ce n'est pas un sujet de juristes : les mesures demandées (sauvegardes, double authentification, gestion des vulnérabilités, journalisation, procédure d'incident) sont exactement celles que l'on met en place sur un réseau. Les organisations où je travaillerai auront de fortes chances d'y être soumises." },
+        { "type": "chiffres", "items": [
+          { "valeur": "18", "texte": "secteurs d'activité concernés" },
+          { "valeur": "10 000+", "texte": "entités concernées en France selon l'ANSSI" },
+          { "valeur": "24 h", "texte": "pour la première alerte après un incident important" },
+          { "valeur": "10 M€", "texte": "ou 2 % du CA mondial : amende maximale pour une entité essentielle" }
+        ] }
+      ]
     },
     {
-      "date": "2026-11-18",
-      "source": "CNIL",
-      "titre": "Mots de passe conservés en clair : 5 millions d'euros d'amende",
-      "url": "https://www.cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros",
-      "resume": "Par une délibération du 12 novembre 2026 (SAN-2026-016), la CNIL sanctionne une société qui conservait les mots de passe de ses clients en clair et gardait des données trop longtemps.",
-      "analyse": "Stocker un mot de passe en clair est une faute au sens de l'article 32 du RGPD. Une application doit les hacher avec un algorithme adapté (bcrypt, Argon2). Je vérifie ce point sur les applications que je déploie, et j'applique des durées de conservation.",
-      "plot": "Serveurs web DMZ",
-      "tags": ["RGPD", "Sanction", "Mots de passe"]
+      "id": "texte",
+      "eyebrow": "02 · Le texte",
+      "titre": "Ce que dit la directive",
+      "blocs": [
+        { "type": "p", "text": "La directive (UE) 2022/2555, dite NIS 2, a été adoptée le 14 décembre 2022 et est entrée en vigueur le 16 janvier 2023. Les États membres devaient la transposer avant le 17 octobre 2024. Elle classe les organisations en deux catégories selon leur secteur et leur taille." },
+        { "type": "table", "head": ["", "Entité essentielle (EE)", "Entité importante (EI)"], "rows": [
+          ["Qui ?", "Grandes entités des secteurs les plus critiques (énergie, transports, santé, banque, eau, infrastructures numériques, administration…)", "Entités moyennes de ces secteurs, et entités des autres secteurs (poste, déchets, chimie, agroalimentaire, industrie, fournisseurs numériques, recherche)"],
+          ["Seuils de taille", "En général 250 salariés ou plus, ou plus de 50 M€ de chiffre d'affaires", "En général à partir de 50 salariés ou 10 M€ de chiffre d'affaires"],
+          ["Contrôle", "Contrôles a priori : audits et inspections possibles à tout moment", "Contrôles a posteriori : après un incident ou un signalement"],
+          ["Amende maximale", "10 M€ ou 2 % du chiffre d'affaires mondial", "7 M€ ou 1,4 % du chiffre d'affaires mondial"]
+        ] },
+        { "type": "callout", "titre": "Exception à la taille", "text": "Certains acteurs sont concernés quelle que soit leur taille, par exemple les fournisseurs de DNS, les registres de noms de domaine, les opérateurs de communications électroniques ou les prestataires de services de confiance." }
+      ]
     },
     {
-      "date": "2026-09-11",
-      "source": "Cyber Resilience Act",
-      "titre": "Cyber Resilience Act : l'obligation de signalement des vulnérabilités s'applique",
-      "url": "https://cyberresilienceacte.fr/",
-      "resume": "Depuis le 11 septembre 2026, les fabricants de produits numériques vendus dans l'UE doivent signaler les vulnérabilités activement exploitées et les incidents graves via la plateforme unique de l'ENISA, avec une première alerte sous 24 heures. Le reste du règlement (sécurité dès la conception, marquage CE) s'applique au 11 décembre 2027.",
-      "analyse": "Côté client, cela veut dire des alertes de sécurité plus rapides de la part des éditeurs et constructeurs (switchs, bornes, logiciels). C'est une raison de plus de tenir un inventaire à jour (GLPI) pour savoir vite si on est concerné.",
-      "plot": "SRV-GLPI · équipements réseau",
-      "tags": ["CRA", "Vulnérabilités"]
+      "id": "mesures",
+      "eyebrow": "03 · Obligations",
+      "titre": "Les 10 mesures de l'article 21, traduites en technique",
+      "blocs": [
+        { "type": "p", "text": "L'article 21 impose des mesures « appropriées et proportionnées ». Voici chacune d'elles et ce qu'elle représente concrètement, avec l'exemple de mon plot." },
+        { "type": "table", "head": ["Mesure exigée", "En pratique pour l'administrateur", "Sur mon plot"], "rows": [
+          ["Analyse des risques et politique de sécurité", "Inventaire des actifs, évaluation des menaces, règles écrites", "Inventaire GLPI, schéma réseau à jour"],
+          ["Gestion des incidents", "Détecter, qualifier, traiter et tracer chaque incident", "Alertes Zabbix, tickets GLPI"],
+          ["Continuité d'activité et sauvegardes", "Sauvegardes testées, plan de reprise, gestion de crise", "Proxmox Backup Server, tests de restauration"],
+          ["Sécurité de la chaîne d'approvisionnement", "Exigences de sécurité envers les prestataires et fournisseurs", "Choix de logiciels maintenus, suivi des avis éditeurs"],
+          ["Sécurité de l'acquisition, du développement et de la maintenance", "Gestion des vulnérabilités et des correctifs", "Suivi des avis CERT-FR pour GLPI, Zabbix, Proxmox"],
+          ["Évaluation de l'efficacité des mesures", "Audits, tests d'intrusion, indicateurs", "Revue régulière des règles pfSense"],
+          ["Cyberhygiène et formation", "Sensibilisation des utilisateurs, bonnes pratiques", "GPO de mots de passe dans l'AD"],
+          ["Cryptographie et chiffrement", "Chiffrer les flux et les données sensibles", "HTTPS, VPN chiffré OpenVPN"],
+          ["Sécurité RH, contrôle d'accès, gestion des actifs", "Droits minimums, comptes nominatifs, départs gérés", "Groupes AD, comptes d'administration séparés"],
+          ["Authentification multifacteur et communications sécurisées", "Double authentification pour les accès sensibles", "TOTP sur Proxmox et pfSense, accès admin par VPN"]
+        ] }
+      ]
     },
     {
-      "date": "2026-01-13",
-      "source": "CNIL",
-      "titre": "Violation de données : 42 millions d'euros d'amende pour Free Mobile et Free",
-      "url": "https://www.cnil.fr/fr/sanction-free-2026",
-      "resume": "Après la fuite de données d'abonnés, la CNIL inflige 27 millions d'euros à Free Mobile et 15 millions à Free : les mesures de sécurité n'étaient pas à la hauteur du volume et de la sensibilité des données.",
-      "analyse": "La CNIL juge les moyens mis en place (authentification des accès, détection des comportements anormaux, journalisation) et pas seulement l'attaque. Les journaux et la supervision deviennent des preuves de conformité.",
-      "plot": "Zabbix · journalisation",
-      "tags": ["RGPD", "Sanction", "Fuite"]
+      "id": "incident",
+      "eyebrow": "04 · Incidents",
+      "titre": "Déclarer un incident : trois délais",
+      "blocs": [
+        { "type": "p", "text": "L'article 23 oblige à signaler tout incident « important » (perturbation grave du service ou pertes importantes) à l'autorité, en France l'ANSSI, selon un calendrier précis." },
+        { "type": "steps", "items": [
+          { "titre": "24 heures : alerte précoce", "texte": "Signaler l'incident, et indiquer s'il semble malveillant ou s'il peut toucher d'autres pays." },
+          { "titre": "72 heures : notification", "texte": "Mettre à jour l'alerte avec une première évaluation : gravité, impact, indicateurs de compromission." },
+          { "titre": "1 mois : rapport final", "texte": "Description détaillée, cause probable, mesures prises et en cours." }
+        ] },
+        { "type": "callout", "titre": "À ne pas confondre avec le RGPD", "text": "Si des données personnelles sont touchées, la notification à la CNIL sous 72 heures (RGPD, article 33) s'ajoute à celle de NIS 2. Un même incident peut donc nécessiter deux déclarations, d'où l'intérêt de journaux horodatés et d'une fiche réflexe préparée à l'avance." }
+      ]
     },
     {
-      "date": "2026-03-11",
-      "source": "ANSSI",
-      "titre": "Panorama de la cybermenace 2025",
-      "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/",
-      "resume": "L'état de la menace en France publié par l'ANSSI, qui justifie le renforcement du cadre légal (NIS 2) et sert de référence aux autorités.",
-      "analyse": "Le lien entre veille technique et veille juridique : les obligations légales découlent directement de la hausse des attaques observées.",
-      "plot": "—",
-      "tags": ["NIS 2", "Contexte"]
+      "id": "dirigeants",
+      "eyebrow": "05 · Responsabilité",
+      "titre": "Les dirigeants en première ligne",
+      "blocs": [
+        { "type": "p", "text": "Nouveauté importante : l'article 20 rend les organes de direction responsables. Ils doivent approuver les mesures de sécurité, superviser leur mise en œuvre et suivre une formation. En cas de manquement grave d'une entité essentielle, l'autorité peut aller jusqu'à interdire temporairement à un dirigeant d'exercer ses fonctions." },
+        { "type": "p", "text": "Pour le service informatique, cela change la relation avec la direction : les demandes de budget pour les sauvegardes, la double authentification ou la supervision s'appuient désormais sur une obligation légale, et plus seulement sur une recommandation technique." }
+      ]
+    },
+    {
+      "id": "france",
+      "eyebrow": "06 · Calendrier",
+      "titre": "Où en est la France",
+      "blocs": [
+        { "type": "timeline", "items": [
+          { "date": "16 janv. 2023", "texte": "Entrée en vigueur de la directive NIS 2." },
+          { "date": "15 oct. 2024", "texte": "Le projet de loi « Résilience » (NIS 2, DORA et directive REC) est présenté en Conseil des ministres." },
+          { "date": "17 oct. 2024", "texte": "Date limite de transposition : la France ne l'a pas respectée." },
+          { "date": "12 mars 2025", "texte": "Le Sénat adopte le texte en première lecture." },
+          { "date": "24 nov. 2025", "texte": "L'ANSSI ouvre le pré-enregistrement des entreprises sur MonEspaceNIS2." },
+          { "date": "Juil. 2026", "texte": "La Commission européenne saisit la Cour de justice de l'UE contre la France, l'Espagne, l'Irlande et les Pays-Bas, et demande des sanctions financières." },
+          { "date": "17 nov. 2026", "texte": "L'Assemblée nationale adopte le texte en première lecture (464 voix contre 64), en ajoutant une préférence pour les prestataires qualifiés par l'ANSSI et un guichet unique de déclaration des incidents." },
+          { "date": "À venir", "texte": "Accord entre les deux chambres, promulgation, puis décrets d'application et délais de mise en conformité." }
+        ] },
+        { "type": "p", "text": "Tant que la loi n'est pas promulguée, les obligations de NIS 2 ne sont pas encore opposables en France. Mais l'ANSSI a déjà ouvert l'enregistrement des entités : les organisations ont intérêt à se préparer dès maintenant." }
+      ]
+    },
+    {
+      "id": "suivi",
+      "eyebrow": "07 · Suivi",
+      "titre": "Les articles qui ont nourri cette veille",
+      "blocs": [
+        { "type": "articles", "items": [
+          { "date": "2026-11-17", "source": "Leto Legal", "titre": "Loi Résilience NIS 2 : adoptée à l'Assemblée par 464 voix contre 64", "url": "https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026", "apport": "Le vote et les ajouts des députés : souveraineté des prestataires, guichet unique des incidents." },
+          { "date": "2026-07-09", "source": "Le Monde Informatique", "titre": "L'UE poursuit la France pour non-transposition de la directive NIS 2", "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/2026-07-09-l-ue-poursuit-la-france-pour-non-transposition-de-la-directive-nis-2", "apport": "Montre le coût du retard : la France risque une somme forfaitaire et des astreintes." },
+          { "source": "Commission européenne", "titre": "La Commission saisit la Cour de justice contre l'Irlande, l'Espagne, la France et les Pays-Bas", "url": "https://digital-strategy.ec.europa.eu/nl/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules", "apport": "La source officielle de la procédure." },
+          { "source": "ANSSI", "titre": "NIS 2 : les entités assujetties peuvent se pré-enregistrer", "url": "https://cyber.gouv.fr/actualites/nis-2-les-entit%C3%A9s-assujetties-peuvent-se-pre-enregistrer/", "apport": "Le premier geste concret demandé aux entreprises, avant même le vote de la loi." },
+          { "source": "ANSSI", "titre": "La directive NIS 2 (page de référence)", "url": "https://cyber.gouv.fr/la-directive-nis-2", "apport": "Secteurs, catégories d'entités et accès au test d'éligibilité MonEspaceNIS2." }
+        ] }
+      ]
+    },
+    {
+      "id": "bilan",
+      "eyebrow": "08 · Conclusion",
+      "titre": "Bilan et réponse à la problématique",
+      "blocs": [
+        { "type": "p", "text": "NIS 2 transforme des bonnes pratiques en obligations : gestion des risques, sauvegardes testées, double authentification, correctifs, journalisation et déclaration des incidents sous 24 heures. En France, plus de 10 000 organisations seront concernées, y compris des collectivités et des entreprises de taille moyenne qui n'avaient jusque-là aucune obligation de ce type." },
+        { "type": "p", "text": "Pour l'administrateur systèmes et réseaux, l'impact est direct : son travail quotidien devient la preuve de la conformité. Les choix faits sur mon plot (inventaire GLPI, supervision Zabbix, VLAN filtrés par pfSense, sauvegardes et accès VPN) correspondent déjà à plusieurs mesures de l'article 21. La suite à surveiller : l'adoption définitive de la loi Résilience, ses décrets d'application et les délais laissés aux entités pour se mettre en conformité." }
+      ]
     }
   ],
-  "frise": [
-    { "date": "25 mai 2018", "texte": "Entrée en application du RGPD" },
-    { "date": "16 janv. 2023", "texte": "Entrée en vigueur de la directive NIS 2" },
-    { "date": "10 déc. 2024", "texte": "Entrée en vigueur du Cyber Resilience Act" },
-    { "date": "11 sept. 2026", "texte": "CRA : signalement des vulnérabilités exploitées" },
-    { "date": "17 nov. 2026", "texte": "Loi Résilience adoptée en 1re lecture à l'Assemblée" },
-    { "date": "11 déc. 2027", "texte": "CRA : application complète" }
-  ],
-  "synthese": {
-    "constats": [
-      "La sécurité informatique n'est plus seulement une bonne pratique : c'est une obligation légale contrôlée et sanctionnée.",
-      "La CNIL sanctionne le manque de moyens (mots de passe, journalisation, détection), même quand l'entreprise est victime.",
-      "NIS 2 va élargir fortement le nombre d'organisations soumises à des obligations de cybersécurité en France.",
-      "Les délais de déclaration sont courts (24 h pour une première alerte) : il faut une procédure prête à l'avance."
-    ],
-    "mesures": [
-      { "titre": "Journaliser", "texte": "Conserver les journaux d'accès et d'administration, centralisés et horodatés : ils prouvent la conformité et aident l'enquête." },
-      { "titre": "Protéger les accès", "texte": "Mots de passe hachés, double authentification pour les comptes d'administration, droits minimums." },
-      { "titre": "Inventorier", "texte": "Un parc à jour dans GLPI pour savoir immédiatement quels équipements sont concernés par une alerte." },
-      { "titre": "Préparer la déclaration", "texte": "Une fiche réflexe : qui prévenir (CNIL sous 72 h, ANSSI), quelles informations collecter, comment isoler." }
-    ]
-  }
+  "methode": {
+    "texte": "Suivi du dossier législatif sur les sites de l'Assemblée nationale et du Sénat, actualités de l'ANSSI, alertes Google sur « loi Résilience » et « NIS 2 ». Chaque information est vérifiée sur le texte officiel (EUR-Lex, Légifrance) ou sur le site de l'autorité.",
+    "outils": ["Alertes Google", "Sites Assemblée et Sénat", "Actualités ANSSI", "EUR-Lex"]
+  },
+  "sources": [
+    { "nom": "EUR-Lex (directive 2022/2555)", "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", "type": "Officielle" },
+    { "nom": "ANSSI · directive NIS 2", "url": "https://cyber.gouv.fr/la-directive-nis-2", "type": "Officielle" },
+    { "nom": "MonEspaceNIS2", "url": "https://monespacenis2.cyber.gouv.fr/", "type": "Officielle" },
+    { "nom": "Commission européenne", "url": "https://digital-strategy.ec.europa.eu/", "type": "Officielle" },
+    { "nom": "Leto Legal", "url": "https://www.leto.legal/", "type": "Juristes" },
+    { "nom": "Le Monde Informatique", "url": "https://www.lemondeinformatique.fr/", "type": "Presse" }
+  ]
 }

@@ -1,100 +1,153 @@
 {
   "type": "Veille technologique",
-  "sujet": "Ransomwares : comment protéger une infrastructure virtualisée",
-  "problematique": "Les rançongiciels ne se contentent plus de chiffrer des postes : ils visent les hyperviseurs, les sauvegardes et les outils d'administration. Comment une petite infrastructure comme mon plot (Proxmox, Active Directory, GLPI, Zabbix) peut-elle résister à ce type d'attaque et redémarrer vite ?",
-  "motsCles": ["Rançongiciel", "Hyperviseur", "Sauvegarde immuable", "Active Directory", "Correctifs", "Supervision"],
-  "lienPlot": "Chaque article est relié à un élément de mon plot S3P2 : ce que la menace changerait chez moi et la mesure que j'en tire.",
-  "methode": {
-    "intro": "Une veille courte mais régulière, organisée en trois temps : collecter, trier, exploiter.",
-    "etapes": [
-      { "titre": "Collecter", "texte": "Flux RSS des avis CERT-FR et des sources ci-dessous regroupés dans un agrégateur, plus des alertes Google sur « ransomware », « Proxmox » et « GLPI vulnérabilité »." },
-      { "titre": "Trier", "texte": "Deux fois par semaine, je garde ce qui touche un logiciel de mon plot ou une technique d'attaque nouvelle. Je vérifie chaque information sur une source officielle (ANSSI, éditeur, CNIL) avant de la retenir." },
-      { "titre": "Exploiter", "texte": "Chaque article retenu est résumé ici avec ce qu'il implique pour mon infrastructure : correctif à appliquer, règle de pare-feu, sauvegarde à revoir." }
-    ],
-    "outils": ["Agrégateur RSS (Feedly)", "Alertes Google", "Avis et alertes CERT-FR", "Notes Obsidian"]
-  },
-  "sources": [
-    { "nom": "CERT-FR (ANSSI)", "url": "https://www.cert.ssi.gouv.fr/", "type": "Officielle", "pourquoi": "Avis de sécurité sur les logiciels que j'utilise et alertes d'exploitation." },
-    { "nom": "cyber.gouv.fr (ANSSI)", "url": "https://cyber.gouv.fr/", "type": "Officielle", "pourquoi": "Panorama annuel de la menace et guides d'hygiène." },
-    { "nom": "Cybermalveillance.gouv.fr", "url": "https://www.cybermalveillance.gouv.fr/", "type": "Officielle", "pourquoi": "Fiches réflexes et chiffres pour les petites structures." },
-    { "nom": "Securelist (Kaspersky)", "url": "https://securelist.com/", "type": "Éditeur", "pourquoi": "Analyses techniques détaillées d'incidents réels." },
-    { "nom": "CyberVeille", "url": "https://cyberveille.ch/", "type": "Agrégateur", "pourquoi": "Résumés en français des publications techniques." },
-    { "nom": "Le Monde Informatique", "url": "https://www.lemondeinformatique.fr/", "type": "Presse", "pourquoi": "Actualité IT française et retours sur les attaques." }
-  ],
-  "articles": [
+  "sujet": "Les rançongiciels qui ciblent les hyperviseurs",
+  "accroche": "Chiffrer un poste, c'est bloquer une personne. Chiffrer un hyperviseur, c'est arrêter toute l'entreprise d'un coup : c'est désormais la cible préférée des groupes de rançongiciel.",
+  "problematique": "Comment les attaquants prennent-ils la main sur un hyperviseur comme Proxmox ou VMware ESXi, et quelles mesures concrètes permettent à une petite infrastructure comme mon plot de résister puis de redémarrer ?",
+  "motsCles": ["Rançongiciel", "Proxmox VE", "VMware ESXi", "Sauvegardes", "Identifiants d'administration"],
+  "chapitres": [
     {
-      "date": "2026-11-13",
-      "source": "Kaspersky / CyberVeille",
-      "titre": "BlackNevas : un rançongiciel déployé sur ESXi et vCenter par le plan d'administration",
-      "url": "https://cyberveille.ch/posts/2026-11-29-blacknevas-attaque-ransomware-contre-infrastructure-esxi-vcenter-via-le-plan-de-gestion/",
-      "resume": "Les attaquants sont restés une dizaine de jours dans le réseau. Ils ont profité d'un outil de supervision aux droits trop larges et d'un mot de passe root réutilisé sur plusieurs hôtes, ont détruit les sauvegardes, puis chiffré les hyperviseurs.",
-      "analyse": "Aucune faille de l'hyperviseur n'a été nécessaire : tout repose sur les accès d'administration. Chez moi, cela veut dire un mot de passe root différent par machine, un compte de supervision Zabbix en lecture seule et l'interface Proxmox joignable seulement depuis le LAN d'administration.",
-      "plot": "Proxmox · Zabbix",
-      "tags": ["Hyperviseur", "Identifiants", "Sauvegarde"]
+      "id": "pourquoi",
+      "eyebrow": "01 · Contexte",
+      "titre": "Pourquoi ce sujet",
+      "blocs": [
+        { "type": "p", "text": "Dans une infrastructure virtualisée, un seul serveur physique fait tourner tous les services. Sur mon plot, l'hyperviseur Proxmox héberge les deux contrôleurs de domaine, GLPI, Zabbix, Artica, XiVO, le contrôleur UniFi et la DMZ web. Un attaquant qui obtient l'accès root à ce serveur n'a pas besoin d'attaquer chaque machine : il arrête les VM et chiffre leurs disques en une seule opération." },
+        { "type": "p", "text": "Dans son Panorama de la cybermenace 2025 (publié en mars 2026), l'ANSSI place toujours le rançongiciel parmi les menaces majeures pour les organisations françaises, et note que le vol de données pèse de plus en plus dans le chantage. Fin 2026, des éditeurs de sécurité (Kaspersky, Halcyon) ont publié plusieurs analyses d'attaques visant précisément Proxmox et ESXi : c'est ce qui m'a fait choisir ce sujet, puisqu'il touche directement ce que j'administre." },
+        { "type": "chiffres", "items": [
+          { "valeur": "1", "texte": "serveur Proxmox sur mon plot" },
+          { "valeur": "9", "texte": "VM arrêtées si cet hôte est chiffré" },
+          { "valeur": "≈ 10 j", "texte": "de présence discrète avant le chiffrement dans l'attaque BlackNevas" },
+          { "valeur": "0", "texte": "faille de l'hyperviseur utilisée dans les cas analysés" }
+        ] }
+      ]
     },
     {
-      "date": "2026-11-06",
-      "source": "Kaspersky GERT / CyberVeille",
-      "titre": "Rançongiciel sur ESXi et Proxmox : deux incidents sans évasion de VM",
-      "url": "https://cyberveille.ch/posts/2026-11-29-ransomware-sur-esxi-et-proxmox-deux-incidents-analyses-par-kaspersky-gert/",
-      "resume": "Dans l'un des cas, l'attaquant a trouvé les identifiants root d'un Proxmox notés en clair sur le poste d'un administrateur, puis a arrêté et chiffré les VM depuis l'hyperviseur.",
-      "analyse": "Proxmox est désormais une cible au même titre que VMware. Les mots de passe doivent vivre dans un coffre (Vaultwarden, KeePass), jamais dans un fichier texte, et l'accès root doit passer par la double authentification (TOTP) disponible nativement dans Proxmox.",
-      "plot": "Proxmox · PC admin",
-      "tags": ["Hyperviseur", "Identifiants"]
+      "id": "deroule",
+      "eyebrow": "02 · Fonctionnement",
+      "titre": "Le déroulé d'une attaque sur un hyperviseur",
+      "blocs": [
+        { "type": "p", "text": "Les analyses d'incidents de 2026 décrivent presque toujours les mêmes étapes. Le chiffrement n'est que la dernière : tout le travail se fait avant, sans bruit." },
+        { "type": "steps", "items": [
+          { "titre": "Accès initial", "texte": "Identifiants volés (hameçonnage, mot de passe réutilisé, fichier de notes), accès VPN sans double authentification ou service exposé sur Internet." },
+          { "titre": "Reconnaissance", "texte": "L'attaquant cartographie le réseau, interroge l'Active Directory et repère les consoles d'administration (Proxmox sur le port 8006, vCenter) et les outils de supervision." },
+          { "titre": "Prise de l'hyperviseur", "texte": "Il récupère un compte root ou un compte d'API aux droits trop larges : identifiants stockés en clair, mot de passe identique sur plusieurs hôtes, compte de supervision administrateur." },
+          { "titre": "Destruction des sauvegardes", "texte": "Avant tout chiffrement, il supprime les sauvegardes et les instantanés pour empêcher la restauration (technique MITRE ATT&CK T1490, « Inhibit System Recovery »)." },
+          { "titre": "Arrêt et chiffrement", "texte": "Les VM sont arrêtées de force, puis leurs disques virtuels sont chiffrés directement sur le stockage de l'hyperviseur (T1486, « Data Encrypted for Impact »)." },
+          { "titre": "Double extorsion", "texte": "Les données ont souvent été copiées avant : la rançon sert à la fois à obtenir la clé et à éviter leur publication." }
+        ] },
+        { "type": "callout", "titre": "À retenir", "text": "L'hyperviseur n'est pas « piraté » par une faille : il est administré par l'attaquant avec de vrais identifiants. La défense porte donc d'abord sur les comptes et les sauvegardes." }
+      ]
     },
     {
-      "date": "2026-11-17",
-      "source": "CERT-FR",
-      "titre": "CERTFR-2026-AVI-1548 : vulnérabilité dans GLPI",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1548",
-      "resume": "Une faille permet de porter atteinte à l'intégrité des données. Elle touche GLPI 12.0.x avant 12.0.1 et les versions antérieures à 11.0.12.",
-      "analyse": "GLPI a fait l'objet de nombreux avis du CERT-FR en 2026. Mon serveur GLPI doit suivre les versions correctives, et n'être joignable que depuis le réseau interne : il n'a rien à faire exposé sur le WAN.",
-      "plot": "SRV-GLPI",
-      "tags": ["Correctifs", "GLPI"]
+      "id": "cas",
+      "eyebrow": "03 · Cas réels",
+      "titre": "Trois attaques décortiquées",
+      "blocs": [
+        { "type": "cas", "items": [
+          {
+            "titre": "The Gentlemen sur Proxmox",
+            "meta": "Analyse Kaspersky GERT · novembre 2026",
+            "url": "https://cyberveille.ch/posts/2026-11-29-ransomware-sur-esxi-et-proxmox-deux-incidents-analyses-par-kaspersky-gert/",
+            "vecteur": "Les identifiants root du Proxmox étaient notés en clair sur le poste d'un administrateur. Une fois ce poste compromis, l'attaquant s'est connecté normalement à l'hyperviseur.",
+            "echec": "Mot de passe root conservé dans un fichier, aucune double authentification sur l'interface Proxmox.",
+            "lecon": "Les secrets vont dans un coffre-fort de mots de passe, et le compte root est protégé par TOTP ou une clé de sécurité."
+          },
+          {
+            "titre": "BlackNevas sur VMware ESXi et vCenter",
+            "meta": "Analyse Kaspersky · novembre 2026",
+            "url": "https://cyberveille.ch/posts/2026-11-29-blacknevas-attaque-ransomware-contre-infrastructure-esxi-vcenter-via-le-plan-de-gestion/",
+            "vecteur": "Une dizaine de jours de présence. L'attaquant a utilisé un outil de supervision qui avait des droits bien trop larges, puis un mot de passe root réutilisé sur plusieurs hôtes ESXi.",
+            "echec": "Compte de supervision administrateur, même mot de passe partout, sauvegardes joignables avec les mêmes accès : elles ont été détruites avant le chiffrement.",
+            "lecon": "Un outil de supervision n'a besoin que de lire. Chaque hôte a son propre mot de passe, et la sauvegarde ne doit pas être administrable depuis la production."
+          },
+          {
+            "titre": "Pay2Key, version Linux visant Proxmox",
+            "meta": "Rapport Halcyon · 2026",
+            "url": "https://everywan.com/en/blog/proxmox-protected-is-not-a-lock",
+            "vecteur": "Le rançongiciel arrête les VM en forçant les verrous (option --skiplock), retire la protection des sauvegardes avec « pvesh set … --protected 0 », puis les supprime par l'API avant de chiffrer.",
+            "echec": "Les sauvegardes « protégées » étaient sur un stockage que le compte root de l'hyperviseur pouvait modifier : la protection n'est qu'un drapeau qu'on peut retirer.",
+            "lecon": "Une sauvegarde n'est à l'abri que si l'hyperviseur compromis ne peut pas la supprimer : second serveur de sauvegarde qui tire les données, droits séparés, copie hors ligne."
+          }
+        ] }
+      ]
     },
     {
-      "date": "2026-03-12",
-      "source": "CERT-FR",
-      "titre": "CERTFR-2026-AVI-0275 : exécution de code à distance dans GLPI",
-      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0275/",
-      "resume": "La CVE-2026-22248 permet d'exécuter du code arbitraire à distance sur GLPI 11.0.x avant 11.0.5.",
-      "analyse": "Une exécution de code sur l'outil de gestion de parc donne accès à l'inventaire complet de l'entreprise, idéal pour préparer une attaque. C'est l'avis qui m'a fait mettre en place un abonnement aux avis CERT-FR filtré sur mes logiciels.",
-      "plot": "SRV-GLPI",
-      "tags": ["Correctifs", "GLPI"]
+      "id": "limites",
+      "eyebrow": "04 · Analyse",
+      "titre": "Pourquoi les protections habituelles ne suffisent pas",
+      "blocs": [
+        { "type": "table", "head": ["Protection", "Ce qu'on croit", "Ce qui se passe réellement"], "rows": [
+          ["Instantanés (snapshots)", "On pourra revenir en arrière.", "Ils sont stockés sur le même hôte : l'attaquant les supprime en premier."],
+          ["Drapeau « protégé » sur une sauvegarde", "Elle ne peut pas être effacée.", "Un compte avec les bons droits retire le drapeau puis supprime (cas Pay2Key)."],
+          ["Sauvegarde sur un partage réseau", "Les données sont ailleurs.", "Le partage est monté sur l'hyperviseur : il est chiffré avec le reste."],
+          ["Mot de passe complexe", "Impossible à deviner.", "Inutile s'il est noté en clair ou réutilisé sur plusieurs hôtes."],
+          ["Antivirus dans les VM", "Les machines sont protégées.", "Le chiffrement se fait sous les VM, depuis l'hyperviseur : l'antivirus ne voit rien."]
+        ] },
+        { "type": "p", "text": "Le point commun : chaque protection dépend des mêmes identifiants que la production. Si ces identifiants tombent, tout tombe. La bonne approche est la séparation : des comptes différents, des droits minimums, et au moins une copie de sauvegarde que la production ne peut ni modifier ni supprimer." }
+      ]
     },
     {
-      "date": "2026-03-11",
-      "source": "ANSSI",
-      "titre": "Panorama de la cybermenace 2025 : la France toujours sous pression",
-      "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/",
-      "resume": "Le rapport annuel de l'ANSSI fait le bilan de 2025. Le rançongiciel reste une menace majeure, le vol de données prend une place croissante dans l'extorsion, et la frontière entre groupes criminels et acteurs étatiques devient floue.",
-      "analyse": "Le chiffrement n'est plus la seule menace : même avec de bonnes sauvegardes, des données volées peuvent être publiées. Il faut donc aussi détecter l'exfiltration (volumes sortants anormaux remontés par pfSense et Zabbix).",
-      "plot": "pfSense · Zabbix",
-      "tags": ["Panorama", "Exfiltration"]
+      "id": "plot",
+      "eyebrow": "05 · Mise en pratique",
+      "titre": "Ce que j'applique sur mon plot",
+      "blocs": [
+        { "type": "table", "head": ["Étape de l'attaque", "Mesure", "Sur mon plot"], "rows": [
+          ["Accès initial", "VPN obligatoire pour administrer, rien d'exposé", "OpenVPN sur pfSense ; interfaces Proxmox et pfSense filtrées depuis le WAN"],
+          ["Prise de l'hyperviseur", "Double authentification et mots de passe uniques", "TOTP sur root@pam et sur pfSense ; coffre-fort de mots de passe"],
+          ["Supervision trop puissante", "Compte en lecture seule", "Utilisateur zabbix@pve avec le rôle PVEAuditor"],
+          ["Destruction des sauvegardes", "Règle 3-2-1 et copie que la production ne peut pas supprimer", "Proxmox Backup Server + second PBS qui tire les sauvegardes, sans droit de suppression"],
+          ["Propagation", "Cloisonnement réseau", "VLAN 14 / 24 / DMZ séparés, flux filtrés par pfSense"],
+          ["Détection", "Alerter sur les comportements anormaux", "Zabbix : arrêt de VM, charge disque inhabituelle, volume réseau sortant"]
+        ] },
+        { "type": "code", "titre": "Compte de supervision en lecture seule sur Proxmox", "lines": [
+          "# Utilisateur dédié à Zabbix, sans aucun droit d'écriture",
+          "pveum user add zabbix@pve --comment \"Supervision, lecture seule\"",
+          "pveum acl modify / --users zabbix@pve --roles PVEAuditor",
+          "# Jeton d'API séparé, limité lui aussi à la lecture",
+          "pveum user token add zabbix@pve monitoring --privsep 1",
+          "pveum acl modify / --tokens 'zabbix@pve!monitoring' --roles PVEAuditor"
+        ] },
+        { "type": "steps", "items": [
+          { "titre": "Sauvegarde quotidienne", "texte": "Proxmox sauvegarde les VM chaque nuit vers un Proxmox Backup Server (dédupliqué et vérifié)." },
+          { "titre": "Copie tirée, pas poussée", "texte": "Un second PBS récupère les sauvegardes avec une tâche de synchronisation en mode « pull ». Le compte qu'il utilise n'a que le rôle de lecture (DatastoreReader) : depuis l'hyperviseur, personne ne peut effacer cette copie." },
+          { "titre": "Copie hors ligne", "texte": "Une copie régulière sur un support débranché (disque ou bande) couvre le pire cas : les deux serveurs de sauvegarde compromis." },
+          { "titre": "Test de restauration", "texte": "Une sauvegarde non testée ne vaut rien : je restaure régulièrement une VM (par exemple GLPI) sur un identifiant libre pour vérifier qu'elle démarre." }
+        ] }
+      ]
     },
     {
-      "date": "2026-11-23",
-      "source": "FrenchBreaches",
-      "titre": "CHU de Bordeaux : fuite de données revendiquée, près de 4 millions de patients concernés",
-      "url": "https://frenchbreaches.com/alertes/chu-de-bordeaux-rw_WTJoMUxXSnZjbVJsWVhWNExtWnlRRk5qWVhKc1pYUjBaM0p2ZFhB",
-      "resume": "L'établissement a détecté l'intrusion le 23 novembre 2026. Un groupe criminel revendique le vol de plusieurs centaines de gigaoctets ; l'hôpital confirme une fuite massive de données de santé.",
-      "analyse": "Exemple concret de l'extorsion par vol de données décrite par l'ANSSI, dans un secteur où l'interruption de service a un impact direct sur les personnes. Le segmenter en VLAN et filtrer les flux entre eux, comme sur mon plot, limite la portée d'une intrusion.",
-      "plot": "VLAN · pfSense",
-      "tags": ["Incident", "Exfiltration"]
+      "id": "suivi",
+      "eyebrow": "06 · Suivi",
+      "titre": "Les articles qui ont nourri cette veille",
+      "blocs": [
+        { "type": "articles", "items": [
+          { "date": "2026-11-13", "source": "Kaspersky / CyberVeille", "titre": "BlackNevas : attaque contre ESXi et vCenter par le plan d'administration", "url": "https://cyberveille.ch/posts/2026-11-29-blacknevas-attaque-ransomware-contre-infrastructure-esxi-vcenter-via-le-plan-de-gestion/", "apport": "Montre que l'outil de supervision et la réutilisation du mot de passe root suffisent à prendre toute une ferme d'hyperviseurs." },
+          { "date": "2026-11-06", "source": "Kaspersky GERT / CyberVeille", "titre": "Rançongiciel sur ESXi et Proxmox : deux incidents analysés", "url": "https://cyberveille.ch/posts/2026-11-29-ransomware-sur-esxi-et-proxmox-deux-incidents-analyses-par-kaspersky-gert/", "apport": "Premier cas documenté sur Proxmox que j'ai trouvé : l'accès root venait d'un fichier de notes sur un poste d'administration." },
+          { "date": "2026-11-06", "source": "Cyber Security News", "titre": "Pay2Key : la version Linux attaque les serveurs des organisations", "url": "https://cybersecuritynews.com/linux-ransomware-pay2key-attacking-organizations-ervers/", "apport": "Décrit le contournement du drapeau de protection des sauvegardes Proxmox : la raison de ma copie « tirée » sur un second PBS." },
+          { "source": "EveryWAN", "titre": "Proxmox : « protected » n'est pas un verrou", "url": "https://everywan.com/en/blog/proxmox-protected-is-not-a-lock", "apport": "Explique dans le code de Proxmox pourquoi ce drapeau ne protège pas contre un compte qui a les droits." },
+          { "date": "2026-03-11", "source": "ANSSI", "titre": "Panorama de la cybermenace 2025", "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/", "apport": "Le cadre général : le rançongiciel reste une menace majeure en France et le vol de données prend de l'ampleur." }
+        ] }
+      ]
+    },
+    {
+      "id": "bilan",
+      "eyebrow": "07 · Conclusion",
+      "titre": "Bilan et réponse à la problématique",
+      "blocs": [
+        { "type": "p", "text": "Les attaques sur les hyperviseurs ne reposent pas sur des failles sophistiquées : elles exploitent des identifiants mal protégés, des comptes aux droits trop larges et des sauvegardes administrables depuis la production. C'est une bonne nouvelle pour une petite infrastructure, car les parades sont accessibles : double authentification, comptes séparés en lecture seule, cloisonnement réseau, et surtout une copie de sauvegarde que l'hyperviseur ne peut pas supprimer." },
+        { "type": "p", "text": "Pour la suite, je vais suivre l'arrivée des sauvegardes réellement immuables (stockage objet avec verrouillage, support débranché) dans l'écosystème Proxmox, et ajouter dans Zabbix une alerte quand plusieurs VM s'arrêtent en même temps, signal typique de l'étape qui précède le chiffrement." }
+      ]
     }
   ],
-  "synthese": {
-    "constats": [
-      "Les attaquants entrent surtout avec des identifiants volés ou mal protégés, pas grâce à des failles exotiques.",
-      "Ils ciblent l'hyperviseur et les sauvegardes en premier, pour empêcher toute restauration.",
-      "Le vol de données devient aussi important que le chiffrement dans le chantage.",
-      "Les logiciels d'administration (GLPI, supervision) sont régulièrement corrigés : rester à jour est indispensable."
-    ],
-    "mesures": [
-      { "titre": "Sauvegarde 3-2-1 hors ligne", "texte": "Trois copies, deux supports, une hors site et non modifiable (Proxmox Backup Server avec une copie isolée)." },
-      { "titre": "Comptes d'administration", "texte": "Mot de passe unique par machine, coffre-fort de mots de passe, double authentification sur Proxmox et pfSense." },
-      { "titre": "Cloisonnement", "texte": "Interfaces d'administration seulement depuis le LAN d'admin ou le VPN, DMZ séparée, flux inter-VLAN filtrés." },
-      { "titre": "Correctifs et supervision", "texte": "Avis CERT-FR suivis pour chaque logiciel du plot, Zabbix pour détecter les arrêts de service et les volumes réseau anormaux." }
-    ]
-  }
+  "methode": {
+    "texte": "Flux RSS (CERT-FR, CyberVeille, Securelist) et alertes Google sur « ransomware Proxmox » et « ransomware ESXi », triés deux fois par semaine. Je ne garde une information qu'après l'avoir retrouvée dans l'analyse d'origine ou chez une source officielle.",
+    "outils": ["Feedly (RSS)", "Alertes Google", "Avis CERT-FR", "Notes Obsidian"]
+  },
+  "sources": [
+    { "nom": "CERT-FR (ANSSI)", "url": "https://www.cert.ssi.gouv.fr/", "type": "Officielle" },
+    { "nom": "cyber.gouv.fr (ANSSI)", "url": "https://cyber.gouv.fr/", "type": "Officielle" },
+    { "nom": "Securelist (Kaspersky)", "url": "https://securelist.com/", "type": "Éditeur" },
+    { "nom": "CyberVeille", "url": "https://cyberveille.ch/", "type": "Agrégateur" },
+    { "nom": "MITRE ATT&CK", "url": "https://attack.mitre.org/techniques/T1490/", "type": "Référentiel" },
+    { "nom": "Documentation Proxmox", "url": "https://pve.proxmox.com/pve-docs/", "type": "Éditeur" }
+  ]
 }
