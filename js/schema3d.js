@@ -13,6 +13,7 @@ const TYPES = {
   'tower':         { label: "Point d'accès Wi-Fi", color: '#ea580c' },
   'server':        { label: 'Serveur physique',    color: '#059669' },
   'vm':            { label: 'Machine virtuelle',   color: '#7c3aed' },
+  'ct':            { label: 'Conteneur LXC',       color: '#0e7490' },
   'storage':       { label: 'Stockage',            color: '#4f46e5' },
   'dns':           { label: 'Services réseau',     color: '#0d9488' },
   'queue':         { label: 'Base de données',     color: '#db2777' },
@@ -99,13 +100,11 @@ function renderStats(model) {
   const box = document.getElementById('s3d-stats');
   if (!box) return;
   const vms = model.nodes.filter(n => n.type === 'vm').length;
-  const phys = model.nodes.length - vms;
-  const items = [
-    [model.nodes.length, 'équipements'],
-    [phys, 'physiques / réseau'],
-    [vms, 'machines virtuelles'],
-    [model.zones.length, 'zones']
-  ];
+  const cts = model.nodes.filter(n => n.type === 'ct').length;
+  const phys = model.nodes.length - vms - cts;
+  const items = cts
+    ? [[phys, 'physiques / réseau'], [vms, 'machines virtuelles'], [cts, 'conteneurs'], [model.zones.length, 'zones']]
+    : [[model.nodes.length, 'équipements'], [phys, 'physiques / réseau'], [vms, 'machines virtuelles'], [model.zones.length, 'zones']];
   items.forEach(([v, l]) => {
     const d = el('div', 's3d-stat');
     d.appendChild(el('strong', null, pad(v)));
@@ -765,6 +764,25 @@ function buildDevice(type, hex) {
         innerCube.rotation.z = t * 0.6;
       };
       height = 2.2;
+      break;
+    }
+    case 'ct': {
+      // conteneur LXC : socle bas et pile de trois « caisses » qui respirent
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), body);
+      base.position.y = 0.06;
+      g.add(base);
+      const stack = [];
+      for (let i = 0; i < 3; i++) {
+        const geo = new THREE.BoxGeometry(1.15, 0.32, 1.15);
+        const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.12, transparent: true, opacity: 0.35, roughness: 0.3 }));
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color })));
+        m.position.y = 0.34 + i * 0.4;
+        g.add(m);
+        stack.push(m);
+      }
+      const off = Math.random() * 6;
+      anim = t => stack.forEach((m, i) => { m.position.y = 0.34 + i * (0.4 + Math.sin(t * 1.6 + off) * 0.04); });
+      height = 1.6;
       break;
     }
     case 'firewall': {
