@@ -101,3 +101,25 @@
   .pd-nav .is-next { grid-column: 1; text-align: left; }
   .p-section-head { align-items: flex-start; }
 }
+
+/* ── Pages schéma 2D ── */
+.s2d-wrap { max-width: 1240px; margin: 0 auto; padding: 8.5rem 16px 5rem; }
+.s2d-wrap * { box-sizing: border-box; }
+.s2d-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.s2d-head > div:first-child { max-width: 820px; }
+.s2d-switch, .s3d-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: #E8E8E3 !important; }
+.s2d-switch a, .s2d-switch span, .s3d-switch a, .s3d-switch span { padding: .55rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.s2d-switch .is-active, .s3d-switch .is-active { background: #111 !important; color: #fff !important; }
+.s2d-switch a:hover, .s3d-switch a:hover { color: #1d4ed8 !important; }
+.s2d-cart { width: 100%; border-collapse: collapse; font: 15px/1.4 Arial, Helvetica, sans-serif; margin-bottom: 1rem; }
+.s2d-cart td { border: 1px solid #000; padding: 6px 10px; }
+.s2d-cart .t { font-size: 19px; font-weight: bold; text-align: center; }
+.s2d-fig { margin: 0 0 1.6rem; border: 1px solid #000; background: #fff; padding: 10px; overflow-x: auto; }
+.s2d-fig img { display: block; width: 100%; min-width: 820px; height: auto; }
+.s2d-fig a { display: block; cursor: zoom-in; }
+.s2d-fig figcaption { font-size: 13px; color: #555 !important; margin-top: .6rem; font-style: italic; }
+@media print {
+  header, footer, .pd-crumbs, .s2d-switch, .pd-links, .backTop, .s2d-fig figcaption, .pd-lead { display: none !important; }
+  .s2d-wrap { padding: 0; }
+  .s2d-fig img { min-width: 0; }
+}

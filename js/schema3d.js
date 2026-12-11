@@ -257,7 +257,7 @@ function createScene(mount, model) {
     const shape = roundedRect(w, d, Math.min(0.9, w / 4, d / 4));
     const geo = new THREE.ExtrudeGeometry(shape, { depth: PLAT_H, bevelEnabled: false, curveSegments: 6 });
     geo.rotateX(-Math.PI / 2);
-    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xffffff).lerp(color, 0.05), roughness: 0.85, metalness: 0 });
+    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xffffff).lerp(color, 0.13), roughness: 0.85, metalness: 0 });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(x0 + w / 2, 0, z0 + d / 2);
     mesh.receiveShadow = true;
@@ -265,12 +265,15 @@ function createScene(mount, model) {
     world.add(mesh);
 
     const pts = shape.getPoints(10).map(p => new THREE.Vector3(p.x, PLAT_H + 0.01, -p.y));
-    const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+    pts.push(pts[0].clone());
+    const edge = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0), pts.length * 4, 0.07, 4, false),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
     edge.position.copy(mesh.position);
     world.add(edge);
 
-    const lab = el('div', 's3d-zone-label', z.label);
+    const parts = z.label.split(' · ');
+    const lab = el('div', 's3d-zone-label', parts[0]);
+    if (parts.length > 1) lab.appendChild(el('small', null, parts.slice(1).join(' · ')));
     lab.style.setProperty('--c', z.color);
     const obj = new CSS2DObject(lab);
     obj.position.set(x0 + 0.4, PLAT_H + 0.05, z1 - 0.2);
@@ -339,8 +342,8 @@ function createScene(mount, model) {
     const curve = orthoPath(a, b, l);
     const len = curve.getLength();
     const color = new THREE.Color(l.color || '#8b95a7');
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, Math.round(len * 6)), 0.06, 6, false),
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85 }));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, Math.round(len * 6)), 0.1, 8, false),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1 }));
     world.add(tube);
 
     const packets = [];
@@ -384,14 +387,14 @@ function createScene(mount, model) {
       box.expandByPoint(new THREE.Vector3(z.from[0] - center.x, 0, z.from[1] - center.y));
       box.expandByPoint(new THREE.Vector3(z.to[0] - center.x, 0, z.to[1] - center.y));
     });
-    box.expandByScalar(ids === 'all' ? 0.5 : 2.2);
+    box.expandByScalar(ids === 'all' ? 0.2 : 2.2);
     const c = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const aspect = camera.aspect || 1;
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
     // Vue d'ensemble plus en plongée : la scène est large, on profite ainsi de la hauteur de l'écran.
-    const dir = (ids === 'all' ? new THREE.Vector3(0.1, 1.7, 1.0) : new THREE.Vector3(opts.side != null ? opts.side : 0.32, 1.05, 1.15)).normalize();
+    const dir = (ids === 'all' ? new THREE.Vector3(0.06, 2.3, 1.0) : new THREE.Vector3(opts.side != null ? opts.side : 0.32, 1.05, 1.15)).normalize();
     mount.classList.toggle('is-overview', ids === 'all');
     // On part de la sphère englobante (toujours suffisante), puis on rapproche la caméra
     // tant que les 8 coins de la boîte restent dans l'image : cadrage serré sans débordement.
@@ -400,12 +403,13 @@ function createScene(mount, model) {
     const probe = camera.clone();
     const corners = [];
     for (let i = 0; i < 8; i++) corners.push(new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
-    const margin = ids === 'all' ? 0.94 : 0.8;   // marge pour les étiquettes et le HUD
+    const margin = ids === 'all' ? 0.97 : 0.8;
+    const bottom = ids === 'all' ? 0.8 : 0.72;   // place pour la légende en bas   // marge pour les étiquettes et le HUD
     const fits = d => {
       probe.position.copy(c).addScaledVector(dir, d);
       probe.lookAt(c);
       probe.updateMatrixWorld();
-      return corners.every(p => { const q = p.clone().project(probe); return Math.abs(q.x) <= margin && Math.abs(q.y) <= margin && q.z < 1; });
+      return corners.every(p => { const q = p.clone().project(probe); return Math.abs(q.x) <= margin && q.y <= margin && q.y >= -bottom && q.z < 1; });
     };
     let lo = sphereDist * 0.3, hi = sphereDist * 1.2;
     for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
@@ -519,7 +523,7 @@ function createScene(mount, model) {
 
     model.links.forEach(l => {
       l.dim += (l.dimTarget - l.dim) * Math.min(1, dt * 6);
-      l.tube.material.opacity = 0.85 * l.dim;
+      l.tube.material.opacity = l.dim;
       const speed = 3.2 / l.len;
       l.packets.forEach(p => {
         if (!reduceMotion) p.t = (p.t + dt * speed * p.dir + 1) % 1;
@@ -531,6 +535,38 @@ function createScene(mount, model) {
 
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
+    if (++frameNo % 3 === 0) declutter();
+  }
+  let frameNo = 0;
+  // Les étiquettes qui se chevauchent sont remontées (décalage --dy) jusqu'à ne plus se toucher.
+  function declutter() {
+    const items = [];
+    model.nodes.forEach(n => {
+      const e = n.labelEl;
+      const r = e.getBoundingClientRect();
+      if (!r.width) return;
+      const dy = n.labelDy || 0;
+      items.push({ n, x0: r.left, x1: r.right, top: r.top - dy, h: r.height, dim: e.classList.contains('is-dim') });
+    });
+    // priorité : étiquettes actives, puis les plus basses à l'écran (les plus proches)
+    items.sort((a, b) => (a.dim - b.dim) || (b.top - a.top));
+    // les noms de zones restent fixes : ce sont des obstacles
+    const placed = model.zones.map(z => z.labelEl.getBoundingClientRect()).filter(r => r.width)
+      .map(r => ({ x0: r.left, x1: r.right, top: r.top, h: r.height }));
+    items.forEach(it => {
+      let top = it.top;
+      for (let k = 0; k < 12; k++) {
+        const hit = placed.find(p => it.x0 < p.x1 + 3 && it.x1 > p.x0 - 3 && top < p.top + p.h + 2 && top + it.h > p.top - 2);
+        if (!hit) break;
+        top = hit.top - it.h - 3;
+      }
+      placed.push({ x0: it.x0, x1: it.x1, top, h: it.h });
+      const want = Math.max(top - it.top, -90);
+      const cur = it.n.labelDy || 0;
+      const next = Math.abs(want - cur) < 0.5 ? want : cur + (want - cur) * 0.5;
+      it.n.labelDy = next;
+      it.n.labelEl.style.setProperty('--dy', next.toFixed(1) + 'px');
+    });
   }
   api.frameOnce = (ids, opts) => { api.lastFrame = { ids, opts }; api.frame(ids, opts); };
   api.frameOnce('all', { instant: true });

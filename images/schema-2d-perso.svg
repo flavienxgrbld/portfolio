@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" role="img" aria-label="Schéma réseau de mon infrastructure personnelle : Freebox, switch HPE 1920-16G, pare-feu OPNsense, switch PoE HPE 1910-8-PoE+, hyperviseur Proxmox SRV-MGT-01 et ses machines virtuelles, serveur de sauvegarde." font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs>
+    <g id="srv"><rect x="0" y="0" width="26" height="36" rx="2" fill="#e6e6e6" stroke="#333"></rect><line x1="4" y1="8" x2="22" y2="8" stroke="#333"></line><line x1="4" y1="14" x2="22" y2="14" stroke="#333"></line><line x1="4" y1="20" x2="22" y2="20" stroke="#333"></line><circle cx="19" cy="29" r="2" fill="#2a2"></circle></g>
+    <g id="fw"><rect x="0" y="0" width="40" height="28" fill="#c0504d"></rect><path d="M0 7h40M0 14h40M0 21h40M10 0v7M30 0v7M20 7v7M10 14v7M30 14v7M20 21v7" stroke="#fff" stroke-width="1.2"></path></g>
+    <g id="pc"><rect x="0" y="0" width="34" height="24" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"></rect><rect x="3" y="3" width="28" height="18" fill="#9fc5e8"></rect><path d="M13 24v5h8v-5M8 30h18" stroke="#333" stroke-width="1.5" fill="none"></path></g>
+    <g id="ap"><circle cx="17" cy="22" r="7" fill="#fff" stroke="#333" stroke-width="1.5"></circle><circle cx="17" cy="22" r="2" fill="#1f78d1"></circle><path d="M8 13a13 13 0 0 1 18 0M4 9a19 19 0 0 1 26 0" fill="none" stroke="#1f78d1" stroke-width="1.6"></path></g>
+    <g id="lap"><rect x="4" y="0" width="30" height="20" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"></rect><rect x="7" y="3" width="24" height="14" fill="#9fc5e8"></rect><path d="M0 22h38l-3 4H3z" fill="#ccc" stroke="#333"></path></g>
+  </defs>
+<rect x="0" y="0" width="1100" height="800" fill="#fff"/>
+<rect x="30" y="40" width="370" height="610" rx="6" fill="#f2f2f2" stroke="#000" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRTU3MDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHJveG1veDwvdGl0bGU+PHBhdGggZD0iTTQuOTI4IDEuODI1Yy0xLjA5LjU1My0xLjA5LjY0LS4wNyAxLjc4IDUuNjU1IDYuMjk1IDcuMDA0IDcuNzgyIDcuMTA3IDcuNzgyLjEzOS4wMTcgNy45NzEtOC41NDIgOC4wNTgtOC44MDEuMDM0LS4wNy0uMjA4LS4zMTItLjUxOS0uNTM2LS40MTUtLjMxMi0uODY0LS40MzMtMS43MTItLjQ2Ny0xLjU5LS4xMDQtMi4xNDQuMjQyLTQuMTE1IDIuNDU1LS44OTkgMS4wMDMtMS42NiAxLjgzMy0xLjY2IDEuODMzLS4wMTcgMC0uNzYtLjgxMy0xLjY0Mi0xLjc5OFM4LjQ3MyAyLjEgOC4xMjcgMS45MWMtLjc5Ni0uNDUtMi40MjEtLjQ4NC0zLjItLjA4NnpNMS4yOTcgNC4zNjdDLjQ1IDQuNjk1IDAgNS4wMDcgMCA1LjI0OGMwIC4xMjEgMS4zMzEgMS42NzggMi45NCAzLjQ1OSAxLjYyNSAxLjc4IDIuOTM5IDMuMjY4IDIuOTM5IDMuMzAyIDAgLjAzNS0xLjMzMSAxLjUyMi0yLjk0IDMuMzAzQzEuMzE0IDE3LjExLjAxNyAxOC42ODMuMDM1IDE4LjgyMmMuMDg2LjQ2NyAxLjUwNCAxLjA1NSAyLjU0MSAxLjA1NSAxLjY3OC0uMDE4IDIuMDU4LS4zMTIgNS42MDMtNC4yMDIgMS43OC0xLjk1NCAzLjIzMy0zLjYxNCAzLjIzMy0zLjY2NiAwLS4wNjktMS40MzUtMS42OTQtMy4xOTktMy42My0yLjMtMi41MDgtMy40MjMtMy42MzItMy45Ni0zLjg3NC0uODEyLS4zOTgtMi4xMjYtLjQ2Ny0yLjk1Ni0uMTM4em0xOC40NjcuMTJjLS41MDIuMjYtMS43NjQgMS41MDUtMy45NDMgMy44OTEtMS43NjMgMS45MzctMy4xOTkgMy41NjItMy4xOTkgMy42MzEgMCAuMDcgMS40NTMgMS43MTIgMy4yMzQgMy42NjYgMy41NDQgMy44OSAzLjkyNSA0LjE4NCA1LjYwMiA0LjIwMiAxLjAzOCAwIDIuNDU1LS41ODggMi41NDItMS4wNTUuMDE3LS4xNTYtMS4yOC0xLjcxMi0yLjkwNS0zLjQ5My0xLjYwOC0xLjc4LTIuOTQtMy4yODUtMi45NC0zLjMyIDAtLjAzNCAxLjMzMi0xLjUzOSAyLjk0LTMuMzJDMjIuNzIgNi45MSAyNC4wMTcgNS4zNTIgMjQgNS4yMTRjLS4wODctLjQ1LTEuMzY2LS45NjgtMi40NzMtMS4wMzgtLjc5NS0uMDM0LTEuMjEuMDM1LTEuNzYzLjMxMnpNNy45NTQgMTYuOTczYy0yLjE0NCAyLjM2OS0zLjkwOCA0LjM3NC0zLjk0MyA0LjQ2LS4wMzQuMDcuMjA4LjMxMi41Mi41MzcuNDE0LjMxMS44NjQuNDMyIDEuNzExLjQ2NyAxLjU3NC4xMDMgMi4xNjEtLjI2IDQuMTUtMi41MDguODY0LS45NjggMS42MDgtMS43OCAxLjYyNS0xLjc4cy43NjEuODEyIDEuNjQzIDEuNzk4YzIuMDIzIDIuMjQ4IDIuNTU5IDIuNTc2IDQuMTMyIDIuNDkuODQ4LS4wMzUgMS4yOTctLjE1NiAxLjcxMi0uNDY3LjMxMS0uMjI1LjU1My0uNDY3LjUxOS0uNTM2LS4wODctLjI2LTcuOTItOC44MTktOC4wNTgtOC44MDEtLjA2OSAwLTEuODY3IDEuOTU0LTQuMDExIDQuMzR6Ii8+PC9zdmc+" x="46" y="50" width="30" height="30" preserveAspectRatio="xMinYMid meet"/>
+<text x="84" y="64" font-weight="bold" font-size="15">SRV-MGT-01</text>
+<text x="84" y="80">Proxmox VE - HP Z420</text>
+<rect x="46" y="98" width="338" height="198" fill="#fff" stroke="#000"/>
+<text x="56" y="117" font-weight="bold">VM - Infrastructure</text>
+<rect x="56" y="126" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 132) scale(.6)"/>
+<text x="90" y="147">SRV-NPM</text>
+<text x="364" y="147" text-anchor="end" font-size="11">Reverse proxy HTTPS</text>
+<rect x="56" y="168" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 174) scale(.6)"/>
+<text x="90" y="189">SRV-MONITORING</text>
+<text x="364" y="189" text-anchor="end" font-size="11">Prometheus, Grafana</text>
+<rect x="56" y="210" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 216) scale(.6)"/>
+<text x="90" y="231">SRV-CLAUDE</text>
+<text x="364" y="231" text-anchor="end" font-size="11">Agents, CouchDB</text>
+<rect x="56" y="252" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 258) scale(.6)"/>
+<text x="90" y="273">SRV-N8N</text>
+<text x="364" y="273" text-anchor="end" font-size="11">Automatisations (prévue)</text>
+<rect x="46" y="310" width="338" height="156" fill="#fff" stroke="#000"/>
+<text x="56" y="329" font-weight="bold">VM - Applications</text>
+<rect x="56" y="338" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 344) scale(.6)"/>
+<text x="90" y="359">SRV-GAME</text>
+<text x="364" y="359" text-anchor="end" font-size="11">Pelican, FiveM</text>
+<rect x="56" y="380" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 386) scale(.6)"/>
+<text x="90" y="401">SRV-FAMILIARIS</text>
+<text x="364" y="401" text-anchor="end" font-size="11">Supabase</text>
+<rect x="56" y="422" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 428) scale(.6)"/>
+<text x="90" y="443">SRV-SCPINET</text>
+<text x="364" y="443" text-anchor="end" font-size="11">Bot Discord</text>
+<rect x="46" y="480" width="338" height="114" fill="#fff" stroke="#000"/>
+<text x="56" y="499" font-weight="bold">VM - Maison</text>
+<rect x="56" y="508" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 514) scale(.6)"/>
+<text x="90" y="529">HOME-ASSISTANT</text>
+<text x="364" y="529" text-anchor="end" font-size="11">Domotique, Zigbee</text>
+<rect x="56" y="550" width="318" height="34" rx="4" fill="#fff" stroke="#000"/>
+<use href="#srv" transform="translate(64 556) scale(.6)"/>
+<text x="90" y="571">SRV-XIVO</text>
+<image href="data:image/jpeg;base64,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" x="222" y="558" width="40" height="18" preserveAspectRatio="xMinYMid meet"/>
+<text x="364" y="571" text-anchor="end" font-size="11">Téléphonie IP</text>
+<text x="46" y="622" font-weight="bold">Stockage :</text>
+<text x="46" y="638">ZFS, miroir de deux disques</text>
+<rect x="30" y="680" width="370" height="76" rx="6" fill="#f2f2f2" stroke="#000" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRTU3MDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHJveG1veDwvdGl0bGU+PHBhdGggZD0iTTQuOTI4IDEuODI1Yy0xLjA5LjU1My0xLjA5LjY0LS4wNyAxLjc4IDUuNjU1IDYuMjk1IDcuMDA0IDcuNzgyIDcuMTA3IDcuNzgyLjEzOS4wMTcgNy45NzEtOC41NDIgOC4wNTgtOC44MDEuMDM0LS4wNy0uMjA4LS4zMTItLjUxOS0uNTM2LS40MTUtLjMxMi0uODY0LS40MzMtMS43MTItLjQ2Ny0xLjU5LS4xMDQtMi4xNDQuMjQyLTQuMTE1IDIuNDU1LS44OTkgMS4wMDMtMS42NiAxLjgzMy0xLjY2IDEuODMzLS4wMTcgMC0uNzYtLjgxMy0xLjY0Mi0xLjc5OFM4LjQ3MyAyLjEgOC4xMjcgMS45MWMtLjc5Ni0uNDUtMi40MjEtLjQ4NC0zLjItLjA4NnpNMS4yOTcgNC4zNjdDLjQ1IDQuNjk1IDAgNS4wMDcgMCA1LjI0OGMwIC4xMjEgMS4zMzEgMS42NzggMi45NCAzLjQ1OSAxLjYyNSAxLjc4IDIuOTM5IDMuMjY4IDIuOTM5IDMuMzAyIDAgLjAzNS0xLjMzMSAxLjUyMi0yLjk0IDMuMzAzQzEuMzE0IDE3LjExLjAxNyAxOC42ODMuMDM1IDE4LjgyMmMuMDg2LjQ2NyAxLjUwNCAxLjA1NSAyLjU0MSAxLjA1NSAxLjY3OC0uMDE4IDIuMDU4LS4zMTIgNS42MDMtNC4yMDIgMS43OC0xLjk1NCAzLjIzMy0zLjYxNCAzLjIzMy0zLjY2NiAwLS4wNjktMS40MzUtMS42OTQtMy4xOTktMy42My0yLjMtMi41MDgtMy40MjMtMy42MzItMy45Ni0zLjg3NC0uODEyLS4zOTgtMi4xMjYtLjQ2Ny0yLjk1Ni0uMTM4em0xOC40NjcuMTJjLS41MDIuMjYtMS43NjQgMS41MDUtMy45NDMgMy44OTEtMS43NjMgMS45MzctMy4xOTkgMy41NjItMy4xOTkgMy42MzEgMCAuMDcgMS40NTMgMS43MTIgMy4yMzQgMy42NjYgMy41NDQgMy44OSAzLjkyNSA0LjE4NCA1LjYwMiA0LjIwMiAxLjAzOCAwIDIuNDU1LS41ODggMi41NDItMS4wNTUuMDE3LS4xNTYtMS4yOC0xLjcxMi0yLjkwNS0zLjQ5My0xLjYwOC0xLjc4LTIuOTQtMy4yODUtMi45NC0zLjMyIDAtLjAzNCAxLjMzMi0xLjUzOSAyLjk0LTMuMzJDMjIuNzIgNi45MSAyNC4wMTcgNS4zNTIgMjQgNS4yMTRjLS4wODctLjQ1LTEuMzY2LS45NjgtMi40NzMtMS4wMzgtLjc5NS0uMDM0LTEuMjEuMDM1LTEuNzYzLjMxMnpNNy45NTQgMTYuOTczYy0yLjE0NCAyLjM2OS0zLjkwOCA0LjM3NC0zLjk0MyA0LjQ2LS4wMzQuMDcuMjA4LjMxMi41Mi41MzcuNDE0LjMxMS44NjQuNDMyIDEuNzExLjQ2NyAxLjU3NC4xMDMgMi4xNjEtLjI2IDQuMTUtMi41MDguODY0LS45NjggMS42MDgtMS43OCAxLjYyNS0xLjc4cy43NjEuODEyIDEuNjQzIDEuNzk4YzIuMDIzIDIuMjQ4IDIuNTU5IDIuNTc2IDQuMTMyIDIuNDkuODQ4LS4wMzUgMS4yOTctLjE1NiAxLjcxMi0uNDY3LjMxMS0uMjI1LjU1My0uNDY3LjUxOS0uNTM2LS4wODctLjI2LTcuOTItOC44MTktOC4wNTgtOC44MDEtLjA2OSAwLTEuODY3IDEuOTU0LTQuMDExIDQuMzR6Ii8+PC9zdmc+" x="46" y="694" width="26" height="26" preserveAspectRatio="xMinYMid meet"/>
+<text x="82" y="704" font-weight="bold" font-size="14">SRV-BCKP-01</text>
+<text x="82" y="720">Proxmox Backup Server, machine séparée</text>
+<text x="82" y="740" font-size="11">Sauvegarde de toutes les VM chaque nuit</text>
+<path d="M215 650v30" stroke="#000" stroke-width="1.8" stroke-dasharray="10 3 2 3" fill="none"/>
+<text x="222" y="669" font-size="11" font-style="italic">sauvegarde</text>
+<path d="M915 135h130a28 28 0 0 0 4-56a38 38 0 0 0-70-20a30 30 0 0 0-50 20a28 28 0 0 0-14 56z" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+<text x="985" y="108" text-anchor="middle" font-weight="bold">Internet</text>
+<rect x="610" y="62" width="210" height="72" rx="4" fill="#e6e6e6" stroke="#000" stroke-width="1.5"/>
+<text x="624" y="84" font-weight="bold" font-size="14">Freebox Ultra</text>
+<text x="624" y="101">Box opérateur, passerelle</text>
+<text x="624" y="117">Serveur VPN WireGuard</text>
+<path d="M820 98h96" stroke="#000" stroke-width="2" fill="none"/>
+<text x="842" y="92" font-size="11">WAN</text>
+<use href="#lap" transform="translate(966 190)"/>
+<text x="985" y="234" text-anchor="middle">Client VPN</text>
+<text x="985" y="249" text-anchor="middle" font-size="11">administration à distance</text>
+<path d="M985 186v-40" stroke="#000" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round" fill="none"/>
+<text x="985" y="266" text-anchor="middle" font-size="11">tunnel vers la Freebox</text>
+<rect x="610" y="160" width="160" height="46" rx="4" fill="#fff" stroke="#000"/>
+<path d="M622 172h26v10h-26zM618 182h34v14h-34zM626 196h18v4h-18z" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="662" y="180" font-weight="bold">Imprimante HP</text>
+<text x="662" y="196" font-size="11">Wi-Fi de la Freebox</text>
+<path d="M690 134v26" stroke="#000" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+<rect x="440" y="150" width="150" height="64" rx="4" fill="#fff" stroke="#000"/>
+<use href="#fw" transform="translate(452 162) scale(.75)"/>
+<text x="490" y="176" font-weight="bold">OPNsense</text>
+<text x="452" y="204" font-size="11">Pare-feu (Stormshield)</text>
+<rect x="440" y="262" width="530" height="82" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="452" y="290" font-weight="bold" font-size="13">HPE 1920-16G</text>
+<text x="452" y="306">Switch cœur, 16 ports</text>
+<text x="452" y="322" font-size="11">supervisé en SNMP</text>
+<rect x="600" y="276" width="22" height="18" fill="#000" stroke="#000"/>
+<text x="611.0" y="272" text-anchor="middle" font-size="10">1</text>
+<rect x="600" y="306" width="22" height="18" fill="#000" stroke="#000"/>
+<text x="611.0" y="336" text-anchor="middle" font-size="10">2</text>
+<rect x="630" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="641.0" y="272" text-anchor="middle" font-size="10">3</text>
+<rect x="630" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="641.0" y="336" text-anchor="middle" font-size="10">4</text>
+<rect x="660" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="671.0" y="272" text-anchor="middle" font-size="10">5</text>
+<rect x="660" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="671.0" y="336" text-anchor="middle" font-size="10">6</text>
+<rect x="690" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="701.0" y="272" text-anchor="middle" font-size="10">7</text>
+<rect x="690" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="701.0" y="336" text-anchor="middle" font-size="10">8</text>
+<rect x="720" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="731.0" y="272" text-anchor="middle" font-size="10">9</text>
+<rect x="720" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="731.0" y="336" text-anchor="middle" font-size="10">10</text>
+<rect x="750" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="761.0" y="272" text-anchor="middle" font-size="10">11</text>
+<rect x="750" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="761.0" y="336" text-anchor="middle" font-size="10">12</text>
+<rect x="780" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="791.0" y="272" text-anchor="middle" font-size="10">13</text>
+<rect x="780" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="791.0" y="336" text-anchor="middle" font-size="10">14</text>
+<rect x="810" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="821.0" y="272" text-anchor="middle" font-size="10">15</text>
+<rect x="810" y="306" width="22" height="18" fill="#000" stroke="#000"/>
+<text x="821.0" y="336" text-anchor="middle" font-size="10">16</text>
+<rect x="862" y="276" width="22" height="18" fill="#000" stroke="#000"/>
+<text x="873.0" y="272" text-anchor="middle" font-size="10">17</text>
+<rect x="862" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="873.0" y="336" text-anchor="middle" font-size="10">18</text>
+<rect x="894" y="276" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="905.0" y="272" text-anchor="middle" font-size="10">19</text>
+<rect x="894" y="306" width="22" height="18" fill="#fff" stroke="#000"/>
+<text x="905.0" y="336" text-anchor="middle" font-size="10">20</text>
+<text x="878" y="356" font-size="10">SFP / combo</text>
+<path d="M611 276v-30h-96v-32" stroke="#000" stroke-width="2" fill="none"/>
+<text x="540" y="240" font-size="11">port 1</text>
+<path d="M873 276v-158h-53" stroke="#000" stroke-width="2" fill="none"/>
+<text x="870" y="232" font-size="11">port 17</text>
+<path d="M611 324v40h-211" stroke="#000" stroke-width="2" fill="none"/>
+<text x="450" y="358" font-size="11">port 2</text>
+<rect x="600" y="430" width="370" height="70" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="612" y="456" font-weight="bold" font-size="13">HPE 1910-8-PoE+</text>
+<text x="612" y="472">Switch PoE, 65 W</text>
+<text x="612" y="488" font-size="11">supervisé en SNMP</text>
+<rect x="760" y="452" width="18" height="18" fill="#000" stroke="#000"/>
+<text x="769" y="448" text-anchor="middle" font-size="10">1</text>
+<rect x="784" y="452" width="18" height="18" fill="#fff" stroke="#000"/>
+<text x="793" y="448" text-anchor="middle" font-size="10">2</text>
+<rect x="808" y="452" width="18" height="18" fill="#000" stroke="#000"/>
+<text x="817" y="448" text-anchor="middle" font-size="10">3</text>
+<rect x="832" y="452" width="18" height="18" fill="#000" stroke="#000"/>
+<text x="841" y="448" text-anchor="middle" font-size="10">4</text>
+<rect x="856" y="452" width="18" height="18" fill="#fff" stroke="#000"/>
+<text x="865" y="448" text-anchor="middle" font-size="10">5</text>
+<rect x="880" y="452" width="18" height="18" fill="#fff" stroke="#000"/>
+<text x="889" y="448" text-anchor="middle" font-size="10">6</text>
+<rect x="904" y="452" width="18" height="18" fill="#fff" stroke="#000"/>
+<text x="913" y="448" text-anchor="middle" font-size="10">7</text>
+<rect x="928" y="452" width="18" height="18" fill="#fff" stroke="#000"/>
+<text x="937" y="448" text-anchor="middle" font-size="10">8</text>
+<path d="M821 324v40h-52v88" stroke="#000" stroke-width="2" fill="none"/>
+<text x="828" y="356" font-size="11">port 16</text>
+<text x="774" y="422" font-size="11">port 1</text>
+<rect x="800" y="580" width="170" height="78" rx="4" fill="#fff" stroke="#000"/>
+<use href="#ap" transform="translate(812 590)"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMUJBMEQ3IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q2lzY288L3RpdGxlPjxwYXRoIGQ9Ik0xNi4zMzEgMTguMTcxVjE3LjA2bC0uMDIyLjAxYy0uMjUuMTIxLS41MjIuMTktLjgwMS4yMDNhMS4xODYgMS4xODYgMCAwMS0uODA2LS4yMzcgMS4wMzggMS4wMzggMCAwMS0uMzUyLS40OTggMS4yMSAxLjIxIDAgMDEtLjAyMy0uNjY3Yy4wNTItLjIyNS4xNzgtLjQyNi4zNTctLjU2OS4xNi0uMTM0LjM1NS0uMjE4LjU2Mi0uMjQyYTEuODUgMS44NSAwIDAxMS4wNjEuMTk4bC4wMjQuMDEzdi0xLjExN2wtLjA1MS0uMDE0YTIuODYyIDIuODYyIDAgMDAtMS4wMTEtLjEzMiAyLjM0IDIuMzQgMCAwMC0uOTAzLjIwNmMtLjI4Ny4xMzItLjU0LjMyNy0uNzM5LjU3MWEyLjIyMSAyLjIyMSAwIDAwLS4wNCAyLjcwNWMuMjk1LjM3OC43MDkuNjQ1IDEuMTc1Ljc1Ni40OTEuMTIgMS4wMDYuMTAyIDEuNDg3LS4wNTJsLjA4Mi0uMDIzTTUuMzM2IDE4LjE3MVYxNy4wNmwtLjAyMi4wMWMtLjI1LjEyMS0uNTIyLjE5LS44MDEuMjAzYTEuMTgzIDEuMTgzIDAgMDEtLjgwNi0uMjM3IDEuMDMgMS4wMyAwIDAxLS4zNTEtLjQ5OCAxLjIwMiAxLjIwMiAwIDAxLS4wMjQtLjY2N2MuMDUyLS4yMjUuMTc3LS40MjYuMzU3LS41NjkuMTYtLjEzNC4zNTUtLjIxOC41NjItLjI0MmExLjg1IDEuODUgMCAwMTEuMDYxLjE5OGwuMDI0LjAxM3YtMS4xMTdsLS4wNTEtLjAxNGEyLjg2MiAyLjg2MiAwIDAwLTEuMDExLS4xMzIgMi4zNDQgMi4zNDQgMCAwMC0uOTAzLjIwNiAyLjA4IDIuMDggMCAwMC0uNzQuNTcxIDIuMjI0IDIuMjI0IDAgMDAtLjA0MSAyLjcwNSAyLjExIDIuMTEgMCAwMDEuMTc2Ljc1NmMuNDkxLjEyIDEuMDA1LjEwMiAxLjQ4Ny0uMDUybC4wODMtLjAyM005LjI2IDE3LjI0OWwtLjAwNC45NTcuMDcuMDEyYy4yMi4wNDEuNDQxLjA2OS42NjQuMDg1LjE5NS4wMTkuMzkxLjAyMi41ODcuMDEyLjE4Ny0uMDE0LjM3Mi0uMDQ5LjU1MS0uMTA0LjIxLS4wNi40MDUtLjE2My41NzEtLjMwNWExLjE2IDEuMTYgMCAwMC4zMzMtLjQ3OCAxLjMxIDEuMzEgMCAwMC0uMDA3LS45NiAxLjA2OCAxLjA2OCAwIDAwLS4yOTgtLjQxNCAxLjI2MSAxLjI2MSAwIDAwLS40MzgtLjI1NWwtLjcyMi0uMjY4YS4zODguMzg4IDAgMDEtLjE5Ny0uMTg4LjI0NS4yNDUgMCAwMS4wMDgtLjIxOS4zODIuMzgyIDAgMDEuMTU0LS4xNDIuNzk4Ljc5OCAwIDAxLjI1Ny0uMDc0Yy4xNTMtLjAyMi4zMDgtLjAyMS40Ni4wMDUuMTguMDIuMzU4LjA1MS41MzMuMDk2bC4wMzguMDA4di0uODgzbC0uMDY5LS4wMTVhNC43NDkgNC43NDkgMCAwMC0uNTQzLS4wOTcgMi44NDQgMi44NDQgMCAwMC0uNzE0LS4wMDNjLS4zLjAyNy0uNTg1LjE0My0uODIxLjMzLS4xNi4xMjYtLjI4MS4yOTMtLjM1MS40ODQtLjEwNC4yOS0uMTA1LjYwOCAwIC44OTkuMDU0LjE0NS4xNC4yNzQuMjUyLjM4MS4wOTcuMDkzLjIwNy4xNzMuMzI3LjIzNi4xNTcuMDg0LjMyNC4xNDkuNDk3LjE5NS4wNTcuMDE3LjExNC4wMzUuMTcuMDU0bC4wODUuMDMxLjAyNC4wMWMuMDg0LjAzLjE2Mi4wNzguMjI2LjE0LjA0NS4wNDIuMDguMDk0LjEwMS4xNTFhLjMyNS4zMjUgMCAwMS4wMDEuMTYxLjMzOS4zMzkgMCAwMS0uMTY2LjE5OC44NTYuODU2IDAgMDEtLjI3NS4wODYgMi4wMzIgMi4wMzIgMCAwMS0uNDI3LjAyMSA1LjIwOCA1LjIwOCAwIDAxLS41NTctLjA3NCA5LjE5NSA5LjE5NSAwIDAxLS4yODctLjA2N2wtLjAzMy0uMDA2em0tMi40NzUuOTk1aDEuMDV2LTQuMTY3aC0xLjA1djQuMTY3em0xMi4xNjItMi45MzZhMS4wOTUgMS4wOTUgMCAwMTEuNTQxLjE1OCAxLjA5NCAxLjA5NCAwIDAxLS4xNTcgMS41NDFsLS4wMTcuMDE0YTEuMDk2IDEuMDk2IDAgMDEtMS4zNjctMS43MTNtLTEuNTI1Ljg1NGEyLjE5MyAyLjE5MyAwIDAwMi42NjYgMi4xMDcgMi4xMzkgMi4xMzkgMCAwMC43MDEtMy45MzcgMi4yMDcgMi4yMDcgMCAwMC0zLjM2NyAxLjgzTTIyLjk2MSAxMC43MjhhLjUyLjUyIDAgMDAxLjAzOSAwVjkuNTczYS41Mi41MiAwIDAwLTEuMDM5IDB2MS4xNTVNMjAuMTE3IDEwLjcyOGEuNTIyLjUyMiAwIDAwMS4wNDEgMFY4LjEzOWEuNTIxLjUyMSAwIDAwLTEuMDQgMHYyLjU4OU0xNy4yMzEgMTEuNzcxYS41MjEuNTIxIDAgMDAxLjAzOSAwVjYuMTdhLjUyLjUyIDAgMDAtMS4wMzkgMHY1LjYwMU0xNC4zOTMgMTAuNzI4YS41MjEuNTIxIDAgMDAxLjA0IDBWOC4xMzlhLjUyLjUyIDAgMDAtMS4wMzkgMHYyLjU4OU0xMS40OTQgMTAuNzI4YS41MjIuNTIyIDAgMDAxLjAzOSAwVjkuNTczYS41Mi41MiAwIDAwLTEuMDM5IDB2MS4xNTVNOC42MjQgMTAuNzI4YS41Mi41MiAwIDAwMS4wMzkgMFY4LjEzOWEuNTIuNTIgMCAwMC0xLjAzOSAwdjIuNTg5TTUuNzM3IDExLjc3MWEuNTIuNTIgMCAwMDEuMDM5IDBWNi4xN2EuNTIuNTIgMCAwMC0xLjAzOSAwdjUuNjAxTTIuODc2IDEwLjcyOGEuNTIyLjUyMiAwIDAwMS4wNCAwVjguMTM5YS41Mi41MiAwIDAwLTEuMDM5IDB2Mi41ODlNMCAxMC43MjhhLjUyMS41MjEgMCAwMDEuMDM5IDBWOS41NzNhLjUyLjUyIDAgMDAtMS4wMzkgMHYxLjE1NSIvPjwvc3ZnPg==" x="880" y="592" width="70" height="26" preserveAspectRatio="xMinYMid meet"/>
+<text x="812" y="632" font-weight="bold">Borne Wi-Fi</text>
+<text x="812" y="648" font-size="11">Cisco WAP121</text>
+<path d="M841 470v50h44v60" stroke="#000" stroke-width="2" stroke-dasharray="9 4" fill="none"/>
+<text x="846" y="496" font-size="11">port 4</text>
+<rect x="600" y="580" width="170" height="78" rx="4" fill="#fff" stroke="#000"/>
+<path d="M614 596h40v26h-40zM620 600h20v8h-20z" fill="#fff" stroke="#333" stroke-width="1.4"/><path d="M646 600h4v18h-4z" fill="#333"/>
+<text x="612" y="640" font-weight="bold">Téléphone IP</text>
+<text x="612" y="654" font-size="11">Yealink T57W, sur SRV-XIVO</text>
+<path d="M817 470v50h-132v60" stroke="#000" stroke-width="2" stroke-dasharray="9 4" fill="none"/>
+<text x="758" y="496" font-size="11">port 3</text>
+<rect x="440" y="380" width="140" height="190" rx="4" fill="#fff" stroke="#000" stroke-dasharray="4 3"/>
+<text x="450" y="398" font-weight="bold">Postes en Wi-Fi</text>
+<use href="#pc" transform="translate(452 412)"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODc1IDQ4NzUiPjxwYXRoIGZpbGw9IiMwMDc4ZDQiIGQ9Ik0wIDBoMjMxMXYyMzEwSDB6bTI1NjQgMGgyMzExdjIzMTBIMjU2NHpNMCAyNTY0aDIzMTF2MjMxMUgwem0yNTY0IDBoMjMxMXYyMzExSDI1NjQiLz48L3N2Zz4=" x="494" y="416" width="18" height="18" preserveAspectRatio="xMinYMid meet"/>
+<text x="452" y="458" font-weight="bold">Onyx</text>
+<text x="452" y="472" font-size="11">PC de la télé</text>
+<rect x="452" y="488" width="34" height="24" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/><rect x="455" y="491" width="28" height="18" fill="#9fc5e8"/>
+<text x="452" y="530" font-weight="bold">Écran domotique</text>
+<text x="452" y="544" font-size="11">Raspberry Pi, kiosque</text>
+<text x="452" y="558" font-size="11">Home Assistant</text>
+<rect x="800" y="684" width="270" height="104" fill="#fff" stroke="#000"/>
+<text x="812" y="702" font-weight="bold">Légende</text>
+<path d="M812 718h40" stroke="#000" stroke-width="2" fill="none"/>
+<text x="862" y="722" font-size="11">LAN / WAN</text>
+<path d="M812 732h40" stroke="#000" stroke-width="2" stroke-dasharray="9 4" fill="none"/>
+<text x="862" y="736" font-size="11">LAN + alimentation PoE</text>
+<path d="M812 746h40" stroke="#000" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+<text x="862" y="750" font-size="11">Wi-Fi</text>
+<path d="M812 760h40" stroke="#000" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round" fill="none"/>
+<text x="862" y="764" font-size="11">VPN WireGuard</text>
+<path d="M812 774h40" stroke="#000" stroke-width="1.8" stroke-dasharray="10 3 2 3" fill="none"/>
+<text x="862" y="778" font-size="11">Sauvegarde</text>
+<rect x="960" y="712" width="10" height="10" fill="#000"/>
+<text x="976" y="721" font-size="11">port utilisé</text>
+</svg>

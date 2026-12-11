@@ -72,7 +72,7 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
 /* ── Récit ── */
 .s3d-scrolly {
   position: relative;
-  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+  display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(330px, 1fr);
   background: #fff !important;
 }
 .s3d-stage {
@@ -95,24 +95,27 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
 /* étiquettes 3D : même style que les pastilles de l'ancien schéma */
 .s3d-page .s3d-label {
   display: inline-flex; align-items: center; gap: .4rem;
-  padding: .3rem .7rem; border: 1px solid #e2e8f0 !important; border-radius: 999px;
-  background: rgba(255, 255, 255, .94) !important; color: #0f172a !important;
-  font-size: 12px; line-height: 1.2; white-space: nowrap; cursor: pointer; pointer-events: auto;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, .08) !important;
-  transition: opacity .4s, transform .2s, border-color .2s, box-shadow .2s;
+  padding: .34rem .75rem; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #cbd5e1) !important; border-radius: 999px;
+  background: #fff !important; color: #0f172a !important;
+  font-size: 13.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; pointer-events: auto;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .14) !important;
+  translate: 0 var(--dy, 0px);
+  transition: opacity .4s, border-color .2s, box-shadow .2s;
 }
-.s3d-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--c) !important; }
-.s3d-page .s3d-label:hover, .s3d-page .s3d-label.is-hover { border-color: var(--c) !important; transform: translateY(-2px); }
+.s3d-label i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--c) !important; }
+.s3d-page .s3d-label:hover, .s3d-page .s3d-label.is-hover { border-color: var(--c) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent) !important; z-index: 5; }
 .s3d-page .s3d-label.is-selected { border-color: var(--c) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent) !important; }
-.s3d-label.is-dim { opacity: .3; }
-.s3d-page .s3d-label .s3d-label-ip { font: 11px/1.2 ui-monospace, Consolas, monospace; color: #475569 !important; padding-left: .35rem; border-left: 1px solid #e2e8f0; }
+.s3d-label.is-dim { opacity: .25; }
+.s3d-page .s3d-label .s3d-label-ip { font: 600 12px/1.2 ui-monospace, Consolas, monospace; color: #1e3a8a !important; padding-left: .35rem; border-left: 1px solid #e2e8f0; }
 .s3d-page .s3d-info-ip { font: 13px/1.4 ui-monospace, Consolas, monospace; color: #1d4ed8 !important; margin: -.2rem 0 .6rem; }
 .s3d-label:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 .s3d-zone-label {
-  color: var(--c) !important; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  padding: .22rem .6rem; border-radius: 6px; background: var(--c) !important;
+  color: #fff !important; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
   transition: opacity .4s; pointer-events: none;
 }
 .s3d-zone-label.is-dim { opacity: .3; }
+.s3d-zone-label small { display: block; margin-top: .1rem; font: 600 10.5px/1.2 ui-monospace, Consolas, monospace; letter-spacing: 0; text-transform: none; color: #fff !important; opacity: .92; }
 
 /* HUD */
 .s3d-hud { position: absolute; top: 1.2rem; left: 1.4rem; z-index: 2; pointer-events: none; }
@@ -135,10 +138,11 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
 }
 .s3d-stage.is-free .s3d-free-hint { opacity: 1; }
 .s3d-legend {
-  position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1rem; z-index: 2;
+  position: absolute; left: 1rem; right: 1rem; bottom: .8rem; z-index: 2;
+  padding: .55rem .9rem; border-radius: 12px; background: rgba(255,255,255,.92) !important; border: 1px solid var(--line) !important;
   display: flex; flex-wrap: wrap; gap: .35rem 1rem; pointer-events: none;
 }
-.s3d-legend-item { display: inline-flex; align-items: center; gap: .4rem; color: #334155 !important; font-size: 12px; }
+.s3d-legend-item { display: inline-flex; align-items: center; gap: .4rem; color: #1e293b !important; font-size: 13px; font-weight: 600; }
 .s3d-legend-item i { width: 10px; height: 10px; border-radius: 50%; }
 
 /* fiche équipement */
@@ -236,6 +240,12 @@ html.s3d-html, html.s3d-html body.s3d-body { overflow-x: clip !important; overfl
 }
 
 /* Vue d'ensemble : étiquettes plus compactes pour limiter les chevauchements */
-.s3d-canvas.is-overview .s3d-label { font-size: 10.5px; padding: .2rem .5rem; gap: .3rem; }
-.s3d-canvas.is-overview .s3d-label i { width: 6px; height: 6px; }
-.s3d-canvas.is-overview .s3d-zone-label { font-size: 10px; }
+.s3d-canvas.is-overview .s3d-label { font-size: 12px; padding: .25rem .6rem; gap: .35rem; }
+.s3d-canvas.is-overview .s3d-label .s3d-label-ip { font-size: 11px; }
+.s3d-canvas.is-overview .s3d-zone-label { font-size: 10.5px; }
+
+/* bascule vue 3D / 2D */
+.s3d-switch { display: inline-flex; margin-top: 1.2rem; padding: 4px; border-radius: 999px; background: #E8E8E3 !important; }
+.s3d-switch a, .s3d-switch span { padding: .5rem 1.25rem; border-radius: 999px; font-size: 15px; text-decoration: none; color: #111 !important; }
+.s3d-switch .is-active { background: #111 !important; color: #fff !important; }
+.s3d-switch a:hover { color: #1d4ed8 !important; }
