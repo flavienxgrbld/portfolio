@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../css/animation.css">
 <link rel="stylesheet" href="../css/konami.css">
 <link rel="stylesheet" href="../css/improvements.css">
+<link rel="stylesheet" href="../css/projets.css?v=1">
 <script src="../js/jquery-3.6.3.min.js" type="text/javascript" charset="utf-8" defer></script>
 <script src="../js/konami.js" defer></script>
 </head>
@@ -99,7 +100,7 @@
         <div class="container clearfix wow fadeInUp1">
             <div class="text-l fl">
                 <div class="title font80"><span>MES PROJETS</span></div>
-                <div class="title-a font18 colorWhite">Découvrez les différents projets réalisés dans le cadre <br>de ma formation et de mes expériences personnelles</div>
+                <div class="title-a font18 colorWhite">Mes réalisations en formation, en entreprise <br>et dans mes projets personnels</div>
             </div>
         </div>
     </div>
@@ -113,12 +114,9 @@
                 <div class="t2">PROJETS <br>D'INFRASTRUCTURE IT</div>    
             </div>
         </div>
-        <div class="schema-buttons wow fadeInUp1" style="display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 2rem 0;">
-            <a href="schema_1.html" class="schema-btn font16" style="display: inline-block; padding: 0.75rem 2rem; border: 2px solid #a78bfa; color: #a78bfa; border-radius: 30px; font-weight: bold; text-decoration: none; letter-spacing: 0.05em; transition: background 0.3s, color 0.3s;">SCHÉMA INFRASTRUCTURE PERSONNEL</a>
-            <a href="schema_2.html" class="schema-btn font16" style="display: inline-block; padding: 0.75rem 2rem; border: 2px solid #a78bfa; color: #a78bfa; border-radius: 30px; font-weight: bold; text-decoration: none; letter-spacing: 0.05em; transition: background 0.3s, color 0.3s;">SCHÉMA INFRASTRUCTURE EN FORMATION</a>
-        </div>
+        <div id="projets-filtres" class="p-filters" role="tablist" aria-label="Filtrer les projets"></div>
         <div id="projets-message" class="font18 colorWhite" style="margin-top: 2rem;">Chargement des projets...</div>
-        <ul id="liste-projets" class="clearfix wow fadeInUp1 dynamic-grid"></ul>
+        <div id="projets-sections"></div>
     </div>
 </div>
 
@@ -176,7 +174,7 @@
 
 <button class="backTop" aria-label="Retour en haut de la page" title="Retour en haut"></button>
 <script src="../js/main.js?v=1.2" type="text/javascript" charset="utf-8" defer></script>
-<script src="../js/projets-loader.js" defer></script>
+<script src="../js/projets-loader.js?v=2" defer></script>
 
 </body>
 </html>

@@ -1,102 +1,587 @@
-[
-  {
-    "icone": "../images/aboutA3.svg",
-    "titre": "Homelab Proxmox & sauvegardes",
-    "description": "Hyperviseur Proxmox VE hébergeant une dizaine de machines virtuelles (disques en miroir), sauvegarde quotidienne sur Proxmox Backup Server, pare-feu OPNsense, switchs HPE administrables et supervision SNMP du réseau.",
-    "tags": ["Proxmox", "PBS", "OPNsense", "SNMP"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Serveur de jeu GTA RP (FiveM)",
-    "description": "Hébergement et administration d'un serveur communautaire FiveM (Qbox) : panneau d'administration web avec double authentification, bot Discord unique remplaçant plusieurs bots, outil web de suivi des tests et des crashs.",
-    "tags": ["FiveM", "Lua", "Docker", "Discord"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA1.svg",
-    "titre": "Domotique Home Assistant",
-    "description": "Serveur Home Assistant sous Docker (Ubuntu) avec réseau Zigbee (ZHA) et tableaux de bord de supervision de l'infrastructure (Proxmox, Prometheus).",
-    "tags": ["Home Assistant", "Docker", "Zigbee", "Prometheus"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA3.svg",
-    "titre": "Téléphonie IP XiVO",
-    "description": "Mise en place d'un serveur de téléphonie IP XiVO avec poste Yealink alimenté en PoE.",
-    "tags": ["VoIP", "XiVO", "SIP", "PoE"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Synchronisation de notes auto-hébergée",
-    "description": "Base CouchDB auto-hébergée pour synchroniser des notes Obsidian entre PC et téléphone, publiée derrière un reverse proxy HTTPS avec sauvegarde quotidienne.",
-    "tags": ["CouchDB", "Obsidian", "Reverse proxy", "Backup"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA3.svg",
-    "titre": "Infrastructure Réseau d'Entreprise",
-    "description": "Mise en place d'une infrastructure réseau complète avec VLAN, routage inter-VLAN et serveur DHCP pour une entreprise fictive.",
-    "tags": ["Cisco", "VLAN", "Routage"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Serveur Web Linux",
-    "description": "Installation et configuration d'un serveur web sécurisé sous Linux avec Apache, PHP et MySQL.",
-    "tags": ["Linux", "Apache", "MySQL"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA1.svg",
-    "titre": "Sécurisation d'Infrastructure",
-    "description": "Audit de sécurité et mise en place de mesures de protection (pare-feu, VPN, authentification).",
-    "tags": ["Sécurité", "Firewall", "VPN"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA1.svg",
-    "titre": "VPN inter-sites et cloud",
-    "description": "Mise en place d'un VPN sécurisé Tailscale avec failover entre plusieurs sites et intégration avec des services cloud.",
-    "tags": ["Sécurité", "VPN", "Cloud"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA3.svg",
-    "titre": "Sauvegarde & Restauration",
-    "description": "Système de sauvegarde automatisé avec stratégie de restauration pour assurer la continuité de service.",
-    "tags": ["Backup", "Scripts", "Windows Server"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Création d'un Cloud Personnel",
-    "description": "Mise en place d'un cloud privé avec Nextcloud pour le stockage et le partage sécurisé de fichiers.",
-    "tags": ["Cloud", "SN", "Nextcloud"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Création de script d'installation",
-    "description": "Développement de scripts pour automatiser l'installation et la configuration de services.",
-    "tags": ["Shell", "Bash", "PowerShell"],
-    "couleur": "#1d4ed8"
-  },
-  {
-    "icone": "../images/aboutA2.svg",
-    "titre": "Hébergeur local de serveurs de jeux",
-    "description": "Déploiement du panneau Pelican et de ses nœuds pour créer, héberger et administrer des serveurs de jeux en conteneurs Docker.",
-    "tags": ["Hosting", "Pelican", "Docker"],
-    "couleur": "#1d4ed8",
-    "lien": "https://panel.skyvault.ovh/"
-  },
-  {
-    "icone": "../images/aboutA1.svg",
-    "titre": "Portfolio Personnel",
-    "description": "Création de ce portfolio pour présenter mes compétences, projets et veilles technologiques.",
-    "tags": ["HTML/CSS", "JavaScript"],
-    "couleur": "#1d4ed8",
-    "lien": "https://flavienxgrbld.github.io/portfolio"
-  }
-]
+{
+  "categories": [
+    {
+      "id": "ecole",
+      "titre": "En formation",
+      "sousTitre": "Travaux réalisés à l'IFC Marseille, sur mon plot S3P2 (maquette du service IT de l'entreprise fictive HexaCore).",
+      "schema": { "label": "Schéma du plot S3P2", "url": "schema_2.html" }
+    },
+    {
+      "id": "entreprise",
+      "titre": "En entreprise",
+      "sousTitre": "Réalisations de mon alternance chez Salade 2 Fruits (groupe VYF Holding), au poste d'assistant support informatique."
+    },
+    {
+      "id": "perso",
+      "titre": "Projets personnels",
+      "sousTitre": "Mon homelab et les services que j'héberge et administre chez moi, en dehors de la formation.",
+      "schema": { "label": "Schéma de mon infrastructure", "url": "schema_1.html" }
+    }
+  ],
+  "projets": [
+    {
+      "id": "vlan-active-directory",
+      "categorie": "ecole",
+      "icone": "../images/aboutA3.svg",
+      "titre": "VLAN et domaine Active Directory",
+      "description": "Segmentation du réseau en VLAN filtrés par pfSense, domaine Active Directory sur deux contrôleurs répliqués, DNS, DHCP et stratégies de groupe.",
+      "tags": ["pfSense", "VLAN", "Active Directory", "DHCP", "GPO"],
+      "periode": "2026 – 2027",
+      "lieu": "IFC Marseille, plot S3P2",
+      "cadre": "Réalisation n° 1 de l'épreuve E6, seul",
+      "contexte": [
+        "Chez HexaCore, le Wi-Fi, les serveurs et l'administration ne doivent pas partager le même réseau : un appareil compromis ne doit pas avoir d'accès direct aux serveurs.",
+        "L'annuaire Active Directory, utilisé par tous les collaborateurs pour ouvrir leur session, doit aussi rester disponible si un contrôleur tombe en panne. Il fallait donc valider sur la maquette une segmentation en VLAN et un domaine sur deux contrôleurs répliqués."
+      ],
+      "realisation": [
+        { "titre": "VLAN sur le pfSense", "points": [
+          "Création des VLAN 14 (Wi-Fi), 24 (serveurs et postes) et 34 (réservé) sur la carte igc1, chacun avec sa passerelle.",
+          "Règles du pare-feu : chaque réseau n'accède qu'à ce dont il a besoin, la DMZ ne peut pas ouvrir de connexion vers le VLAN 24.",
+          "NAT pour l'accès à Internet par le réseau de l'école."
+        ]},
+        { "titre": "Switch Cisco Catalyst 1200", "points": [
+          "Port 8 en trunk vers le pfSense : LAN natif et VLAN 14, 24 et 34 étiquetés.",
+          "Ports d'accès : Proxmox sur le VLAN 24, borne Wi-Fi sur le VLAN 14, PC d'administration dans le LAN."
+        ]},
+        { "titre": "Domaine Active Directory", "points": [
+          "Rôle AD DS sur SRV-AD1EX et promotion en contrôleur de domaine d'une nouvelle forêt, avec le DNS intégré.",
+          "Promotion de SRV-AD2 en second contrôleur : l'annuaire et le DNS sont répliqués.",
+          "Unités d'organisation par service, utilisateurs et groupes de sécurité."
+        ]},
+        { "titre": "DHCP, postes et GPO", "points": [
+          "Étendue DHCP pour le VLAN 24 (adresse, passerelle, les deux DNS du domaine).",
+          "Intégration du poste client au domaine.",
+          "Une GPO qui connecte un lecteur réseau partagé, une GPO qui applique un fond d'écran commun."
+        ]}
+      ],
+      "tests": [
+        ["Ping du client vers sa passerelle et SRV-AD1EX", "Réponse : le VLAN 24 est routé"],
+        ["Ping depuis la DMZ vers le VLAN 24", "Pas de réponse : le pare-feu bloque"],
+        ["ipconfig /all sur le client", "Adresse donnée par le DHCP, DNS = les deux contrôleurs"],
+        ["Création d'un utilisateur sur SRV-AD1EX", "Il apparaît aussi sur SRV-AD2"],
+        ["repadmin /replsummary", "Aucune erreur de réplication"],
+        ["gpresult /r sur le client", "Les deux GPO sont appliquées"],
+        ["Arrêt de SRV-AD1EX puis ouverture de session", "La session s'ouvre grâce à SRV-AD2"]
+      ],
+      "difficultes": [
+        { "probleme": "Les machines du VLAN 24 n'obtenaient pas de réponse de leur passerelle.", "solution": "Les VLAN n'étaient pas étiquetés de la même façon des deux côtés du trunk. J'ai vérifié le switch port par port et l'ai aligné sur les interfaces du pfSense." },
+        { "probleme": "SRV-AD2 ne trouvait pas le domaine lors de sa promotion.", "solution": "Son DNS pointait vers la passerelle. Je l'ai fait pointer vers SRV-AD1EX le temps de la promotion, puis vers lui-même une fois le rôle DNS installé." }
+      ],
+      "resultat": "Le réseau de la maquette est découpé en VLAN filtrés par le pfSense, et le domaine fonctionne sur deux contrôleurs : si l'un tombe, les utilisateurs ouvrent toujours leur session.",
+      "apports": "Cette réalisation m'a fait comprendre le lien entre le réseau (VLAN, passerelles, DNS) et les services Windows qui en dépendent.",
+      "competences": ["Concevoir une solution d'infrastructure réseau", "Installer, tester et déployer une solution d'infrastructure réseau"],
+      "liens": [{ "label": "Schéma du plot S3P2", "url": "schema_2.html" }]
+    },
+    {
+      "id": "migration-zabbix",
+      "categorie": "ecole",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Migration de la supervision vers Zabbix 7.4",
+      "description": "Nouveau serveur Zabbix 7.4 sur Debian 13, agents déployés sur les serveurs Windows et Linux, remontée des données et des alertes vérifiée.",
+      "tags": ["Zabbix", "Debian", "MariaDB", "Supervision"],
+      "periode": "2026 – 2027",
+      "lieu": "IFC Marseille, plot S3P2",
+      "cadre": "Réalisation n° 2 de l'épreuve E6, seul",
+      "contexte": [
+        "La supervision de HexaCore tourne sous Zabbix 6.4, une version qui n'est plus maintenue et ne reçoit plus de correctifs de sécurité.",
+        "Il fallait préparer la migration vers Zabbix 7.4 : installer le nouveau serveur sur la maquette, y raccorder les serveurs et vérifier que tout remonte avant de basculer. Zabbix a été gardé plutôt que Nagios ou PRTG : l'équipe le connaît, il est gratuit sans limite et supervise Windows comme Linux."
+      ],
+      "realisation": [
+        { "titre": "Installation du serveur", "points": [
+          "Machine SRV-ZABBIX sous Debian 13 sur le Proxmox, avec une adresse fixe.",
+          "Dépôt officiel Zabbix 7.4 : serveur, interface web (Apache, PHP), agent et MariaDB."
+        ]},
+        { "titre": "Base de données", "points": [
+          "Sécurisation de MariaDB avec mariadb-secure-installation.",
+          "Base zabbix en utf8mb4, utilisateur dédié, import du schéma fourni par Zabbix.",
+          "Mot de passe de la base dans zabbix_server.conf, puis démarrage des services."
+        ]},
+        { "titre": "Déploiement des agents", "points": [
+          "Serveurs Windows (contrôleurs de domaine) : agent Zabbix 2 installé avec le MSI.",
+          "Serveurs Linux : agent installé depuis le dépôt Zabbix.",
+          "Création des hôtes et association des modèles « Windows by Zabbix agent » et « Linux by Zabbix agent »."
+        ]}
+      ],
+      "tests": [
+        ["systemctl status zabbix-server", "Service actif"],
+        ["Connexion à l'interface web", "Page de connexion de Zabbix"],
+        ["Liste des hôtes", "Icône ZBX verte : l'agent répond"],
+        ["Arrêt volontaire d'un serveur supervisé", "Un problème apparaît dans le tableau de bord"],
+        ["Redémarrage du serveur", "Le problème passe à « résolu »"]
+      ],
+      "difficultes": [
+        { "probleme": "Sur Debian 13, après sudo su, la commande dpkg était introuvable.", "solution": "/usr/sbin et /sbin manquaient dans le PATH : je les ai ajoutés avant d'installer le paquet du dépôt." },
+        { "probleme": "L'import du schéma de la base échouait.", "solution": "J'ai activé log_bin_trust_function_creators dans MariaDB le temps de l'import, puis je l'ai désactivé car il réduit la sécurité." }
+      ],
+      "resultat": "Les serveurs de la maquette sont supervisés par Zabbix 7.4 : une panne apparaît immédiatement. La bascule de la production pourra suivre la même procédure.",
+      "apports": "J'ai appris à déployer une supervision de bout en bout. La suite logique : superviser le pfSense et le switch en SNMP.",
+      "competences": ["Installer, tester et déployer une solution d'infrastructure réseau", "Exploiter, dépanner et superviser une solution d'infrastructure réseau"],
+      "liens": [{ "label": "Procédure d'installation de Zabbix", "url": "procedure-viewer.html?path=ZABBIX&type=dir" }]
+    },
+    {
+      "id": "plot-s3p2",
+      "categorie": "ecole",
+      "icone": "../images/aboutA1.svg",
+      "titre": "Maquette d'infrastructure du plot S3P2",
+      "description": "Infrastructure complète sur mon plot : pare-feu pfSense, switch Cisco, hyperviseur Proxmox, une dizaine de serveurs virtuels et une DMZ sous Hyper-V.",
+      "tags": ["pfSense", "Cisco", "Proxmox", "Hyper-V"],
+      "periode": "2025 – 2027",
+      "lieu": "IFC Marseille",
+      "cadre": "Travaux pratiques, seul",
+      "contexte": [
+        "Chaque étudiant dispose d'un plot : un pare-feu, un switch et un serveur physique. Le mien sert de maquette au service IT de l'entreprise fictive HexaCore : on y valide les configurations avant de les appliquer."
+      ],
+      "realisation": [
+        { "titre": "Réseau", "points": [
+          "pfSense : routage entre les VLAN, filtrage, NAT vers le réseau de l'école, OpenVPN pour l'accès à distance.",
+          "Switch Cisco Catalyst 1200 : trunk vers le pfSense et ports d'accès par VLAN.",
+          "Borne Wi-Fi UniFi dans son propre VLAN, gérée par un contrôleur UniFi virtualisé."
+        ]},
+        { "titre": "Serveurs sur Proxmox VE", "points": [
+          "Deux contrôleurs de domaine Active Directory (DNS, DHCP).",
+          "GLPI (parc et tickets), Zabbix (supervision), Artica (proxy et filtrage web), XiVO (téléphonie IP).",
+          "Deux ponts réseau : un pour les serveurs internes, un pour la DMZ."
+        ]},
+        { "titre": "DMZ", "points": [
+          "Serveur Windows avec le rôle Hyper-V, placé dans la DMZ.",
+          "Répartiteur de charge RELIANOID et deux serveurs web Debian + Apache : si un serveur tombe, le site reste disponible."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Choisir l'hyperviseur principal.", "solution": "ESXi n'a plus de version gratuite et Hyper-V demande une licence Windows Server pour l'hôte : Proxmox, gratuit et sans limite, s'imposait. Hyper-V sert en plus pour la DMZ, ce qui m'a fait pratiquer les deux." }
+      ],
+      "resultat": "Une maquette complète et documentée, joignable depuis le réseau de l'école, qui sert de support à mes réalisations de l'épreuve E6.",
+      "apports": "Une vision d'ensemble : comment le réseau, la virtualisation et les services s'articulent dans une vraie infrastructure.",
+      "liens": [{ "label": "Schéma 3D du plot", "url": "schema_2.html" }, { "label": "Procédures", "url": "procedures.html" }]
+    },
+    {
+      "id": "securisation-plot",
+      "categorie": "ecole",
+      "icone": "../images/aboutA1.svg",
+      "titre": "Sécurisation de l'infrastructure",
+      "description": "Filtrage entre les réseaux sur pfSense, DMZ isolée, accès à distance chiffré avec OpenVPN et filtrage de la navigation web avec Artica.",
+      "tags": ["Sécurité", "Firewall", "OpenVPN", "Artica"],
+      "periode": "2025 – 2027",
+      "lieu": "IFC Marseille, plot S3P2",
+      "cadre": "Travaux pratiques, seul",
+      "contexte": [
+        "Une infrastructure à plat expose tous les serveurs au moindre appareil compromis. Il fallait limiter les échanges entre les réseaux, protéger l'accès à distance et contrôler la navigation des utilisateurs."
+      ],
+      "realisation": [
+        { "titre": "Pare-feu", "points": [
+          "Règles pfSense par interface : chaque réseau n'accède qu'aux services dont il a besoin.",
+          "DMZ sur une carte réseau dédiée : les serveurs web exposés ne peuvent pas joindre le réseau des serveurs internes.",
+          "Interface d'administration du switch uniquement dans le LAN d'administration."
+        ]},
+        { "titre": "Accès à distance", "points": [
+          "Serveur OpenVPN sur le pfSense : accès chiffré au plot depuis l'extérieur."
+        ]},
+        { "titre": "Filtrage web", "points": [
+          "Serveur Artica (proxy) pour filtrer la navigation des utilisateurs du domaine."
+        ]}
+      ],
+      "resultat": "Les réseaux sont cloisonnés, l'accès à distance passe par un tunnel chiffré et la navigation est filtrée.",
+      "apports": "J'ai compris l'intérêt de la défense en profondeur : chaque couche (réseau, accès, navigation) limite les dégâts si une autre cède.",
+      "liens": [{ "label": "Procédure OpenVPN", "url": "procedure-viewer.html?path=openvpn&type=dir" }, { "label": "Procédure Artica", "url": "procedure-viewer.html?path=artica&type=dir" }]
+    },
+    {
+      "id": "glpi",
+      "categorie": "ecole",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Gestion de parc et tickets avec GLPI",
+      "description": "Installation et configuration d'un serveur GLPI pour l'inventaire du parc et le suivi des demandes des utilisateurs.",
+      "tags": ["GLPI", "Linux", "ITSM"],
+      "periode": "2025 – 2027",
+      "lieu": "IFC Marseille, plot S3P2",
+      "cadre": "Travaux pratiques, seul",
+      "contexte": [
+        "Le service IT a besoin de connaître son parc et de suivre les demandes des utilisateurs dans un seul outil."
+      ],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Serveur SRV-GLPI virtualisé sur le Proxmox du plot.",
+          "Installation et configuration de GLPI : inventaire du parc et gestion des tickets."
+        ]}
+      ],
+      "resultat": "Un outil open source qui réunit l'inventaire et les tickets.",
+      "apports": "Le lien entre gestion de parc et support : un ticket est plus vite traité quand on connaît le matériel concerné. C'est aussi ce que je retrouve en alternance avec le PGI de l'entreprise.",
+      "liens": [{ "label": "Procédure GLPI", "url": "procedure-viewer.html?path=GLPI&type=dir" }]
+    },
+    {
+      "id": "serveur-web-linux",
+      "categorie": "ecole",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Serveur Web Linux",
+      "description": "Installation et configuration d'un serveur web sécurisé sous Linux avec Apache, PHP et MySQL.",
+      "tags": ["Linux", "Apache", "MySQL"],
+      "lieu": "IFC Marseille",
+      "cadre": "Travaux pratiques",
+      "contexte": ["Héberger une application web sur un serveur Linux maîtrisé de bout en bout."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Installation de la pile Apache, PHP et MySQL sous Linux.",
+          "Sécurisation du serveur web."
+        ]}
+      ],
+      "resultat": "Un serveur web fonctionnel, base des serveurs web Debian + Apache de la DMZ du plot."
+    },
+    {
+      "id": "sauvegarde-restauration",
+      "categorie": "ecole",
+      "icone": "../images/aboutA3.svg",
+      "titre": "Sauvegarde & Restauration",
+      "description": "Système de sauvegarde automatisé avec stratégie de restauration pour assurer la continuité de service.",
+      "tags": ["Backup", "Scripts", "Windows Server"],
+      "lieu": "IFC Marseille",
+      "cadre": "Travaux pratiques",
+      "contexte": ["Une sauvegarde n'a de valeur que si l'on sait restaurer : il faut une stratégie, pas seulement des copies."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Sauvegardes automatisées sous Windows Server.",
+          "Définition d'une stratégie de restauration pour assurer la continuité de service."
+        ]}
+      ],
+      "resultat": "Des sauvegardes automatiques et une procédure de restauration connue."
+    },
+    {
+      "id": "scripts-installation",
+      "categorie": "ecole",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Scripts d'installation",
+      "description": "Développement de scripts pour automatiser l'installation et la configuration de services.",
+      "tags": ["Shell", "Bash", "PowerShell"],
+      "cadre": "Travaux pratiques",
+      "contexte": ["Installer plusieurs fois le même service à la main est long et source d'erreurs."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Scripts Bash (Linux) et PowerShell (Windows) qui installent et configurent des services."
+        ]}
+      ],
+      "resultat": "Des installations reproductibles et plus rapides."
+    },
+    {
+      "id": "portfolio",
+      "categorie": "ecole",
+      "icone": "../images/aboutA1.svg",
+      "titre": "Portfolio Personnel",
+      "description": "Création de ce portfolio pour présenter mes compétences, projets et veilles technologiques.",
+      "tags": ["HTML/CSS", "JavaScript", "Git"],
+      "periode": "2025 – 2027",
+      "cadre": "Formation BTS SIO",
+      "contexte": ["Le BTS SIO demande un portfolio qui présente les réalisations, les veilles et les procédures du candidat."],
+      "realisation": [
+        { "titre": "Réalisation", "points": [
+          "Site statique en HTML, CSS et JavaScript, hébergé sur GitHub Pages.",
+          "Contenus (projets, veilles, schémas) chargés depuis des fichiers JSON pour être mis à jour facilement.",
+          "Schémas d'infrastructure en 3D (Three.js) et procédures lues depuis un dépôt GitHub.",
+          "Politique de sécurité du contenu (CSP) stricte : aucun script externe."
+        ]}
+      ],
+      "resultat": "Le site que vous consultez, mis à jour au fil de la formation.",
+      "liens": [{ "label": "Code sur GitHub", "url": "https://github.com/flavienxgrbld/portfolio" }]
+    },
+
+    {
+      "id": "comptes-active-directory",
+      "categorie": "entreprise",
+      "icone": "../images/aboutA3.svg",
+      "titre": "Gestion des comptes utilisateurs",
+      "description": "Création, modification et désactivation des comptes dans Active Directory, licences Microsoft 365 et boîtes mail depuis Microsoft Entra.",
+      "tags": ["Active Directory", "Microsoft Entra", "Microsoft 365"],
+      "periode": "2025 – 2027, activité continue",
+      "lieu": "Salade 2 Fruits",
+      "cadre": "Alternance, en binôme avec le responsable du support applicatif",
+      "contexte": [
+        "À chaque arrivée, départ ou changement de poste, le service informatique doit créer, modifier ou désactiver le compte du collaborateur pour qu'il accède aux ressources dont il a besoin (session Windows, messagerie, applications internes), et seulement à celles-ci."
+      ],
+      "realisation": [
+        { "titre": "Arrivées", "points": [
+          "Réception de la demande (service ou RH) et vérification des informations : nom, service, poste, date d'arrivée.",
+          "Création du compte dans « Utilisateurs et ordinateurs Active Directory » selon la convention prenom.nom, dans la bonne unité d'organisation.",
+          "Ajout aux groupes de sécurité du service (dossiers partagés, imprimantes, applications).",
+          "Attribution de la licence Microsoft 365 et vérification de la boîte mail depuis Microsoft Entra."
+        ]},
+        { "titre": "Départs", "points": [
+          "Désactivation des comptes des collaborateurs qui quittent l'entreprise, pour ne laisser aucun accès ouvert."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Identifier les bons groupes de sécurité, car les droits varient d'un service à l'autre.", "solution": "Je m'appuie sur les accès d'un collaborateur au poste similaire et je fais valider les cas particuliers par le responsable du support applicatif avant de remettre les identifiants." }
+      ],
+      "resultat": "Les nouveaux arrivants ont leurs accès dès le premier jour, avec les droits strictement nécessaires. Les comptes des départs sont désactivés sans délai.",
+      "apports": "L'organisation d'un annuaire (OU, groupes, comptes), le lien entre l'Active Directory local et Microsoft Entra, et le principe du moindre privilège.",
+      "competences": ["Gérer le patrimoine informatique : niveaux d'habilitation", "Répondre aux demandes d'assistance : collecter, suivre et orienter", "Mettre à disposition un service : accompagner les utilisateurs"]
+    },
+    {
+      "id": "switchs-unifi",
+      "categorie": "entreprise",
+      "icone": "../images/aboutA3.svg",
+      "titre": "Installation de commutateurs UniFi",
+      "description": "Remplacement du matériel réseau Aruba et Cisco non administrable par des commutateurs UniFi : adoption, VLAN, profils de ports, brassage et étiquetage.",
+      "tags": ["UniFi", "VLAN", "Brassage", "Réseau"],
+      "periode": "2026 – 2027",
+      "lieu": "Salade 2 Fruits",
+      "cadre": "Alternance",
+      "contexte": [
+        "Une bonne partie du réseau était déjà gérée avec la solution Ubiquiti UniFi, mais il restait du matériel Aruba et Cisco non administrable. Le but : administrer tous les équipements depuis une seule console."
+      ],
+      "realisation": [
+        { "titre": "Préparation", "points": [
+          "Vérification du modèle et du nombre de ports nécessaires.",
+          "Relevé du branchement de chaque port de l'ancien matériel.",
+          "Adoption du commutateur dans le contrôleur UniFi et mise à jour du firmware."
+        ]},
+        { "titre": "Configuration et pose", "points": [
+          "Configuration des ports (VLAN, profils de port) selon le plan du réseau existant.",
+          "Installation dans la baie, brassage et étiquetage des câbles.",
+          "Tests de connectivité depuis les postes et contrôle de l'état du switch dans la console."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Remplacer le matériel sans perturber le travail des utilisateurs.", "solution": "Configuration des VLAN préparée dans le contrôleur avant la pose, câblage relevé à l'avance et intervention à un moment où l'activité était plus calme." }
+      ],
+      "resultat": "Les nouveaux commutateurs sont opérationnels et supervisés depuis la console UniFi, sans interruption de service pour les utilisateurs.",
+      "apports": "J'ai consolidé mes connaissances sur les VLAN et le brassage, et vu l'intérêt d'un réseau entièrement administrable : supervision, mises à jour et dépannage depuis une seule console.",
+      "competences": ["Gérer le patrimoine informatique : recenser les ressources", "Mettre à disposition un service : déployer, tester", "Travailler en mode projet : planifier les activités"]
+    },
+    {
+      "id": "parc-stock-materiel",
+      "categorie": "entreprise",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Gestion du parc et préparation du matériel",
+      "description": "Suivi du stock dans le PGI de l'entreprise, préparation des postes jusqu'à la jonction au domaine et gestion des téléphones avec Microsoft Intune.",
+      "tags": ["Windows", "Intune", "Inventaire", "Microsoft 365"],
+      "periode": "2025 – 2027, activité récurrente",
+      "lieu": "Salade 2 Fruits",
+      "cadre": "Alternance",
+      "contexte": [
+        "Les utilisateurs ont besoin d'équipements prêts à l'emploi (postes fixes, portables, téléphones). Le service informatique doit savoir ce qui est disponible, à qui chaque matériel est attribué, et préparer vite le matériel demandé."
+      ],
+      "realisation": [
+        { "titre": "Stock", "points": [
+          "Suivi des entrées, sorties et du matériel disponible dans le PGI interne Génius."
+        ]},
+        { "titre": "Préparation", "points": [
+          "Installation du système, des logiciels de l'entreprise et de Microsoft 365, puis jonction au domaine.",
+          "Configuration des téléphones et équipements mobiles avec Microsoft Intune.",
+          "Remise du matériel à l'utilisateur et mise à jour de l'inventaire."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Un matériel remis sans mise à jour de l'inventaire fausse vite les données.", "solution": "Je mets à jour l'inventaire au moment même de la remise et je vérifie régulièrement que le stock physique correspond au stock enregistré." }
+      ],
+      "resultat": "Le parc est mieux connu et le matériel arrive plus vite chez les utilisateurs.",
+      "apports": "Préparer un poste de bout en bout, gérer des mobiles avec Intune, et comprendre qu'un parc bien connu facilite le dépannage.",
+      "competences": ["Gérer le patrimoine informatique : recenser les ressources", "Mettre à disposition un service : déployer un service"]
+    },
+    {
+      "id": "assistance-n1",
+      "categorie": "entreprise",
+      "icone": "../images/aboutA1.svg",
+      "titre": "Assistance informatique de niveau 1",
+      "description": "Prise en charge des demandes des utilisateurs, résolution des incidents courants et escalade vers l'équipe de développement pour le logiciel métier.",
+      "tags": ["Support", "Ticketing", "Outlook", "Windows"],
+      "periode": "2025 – 2027, activité quotidienne",
+      "lieu": "Salade 2 Fruits",
+      "cadre": "Alternance",
+      "contexte": [
+        "Les collaborateurs rencontrent chaque jour des problèmes (poste, imprimante, messagerie, accès réseau, logiciel interne). Le niveau 1 apporte une première réponse et transmet au bon interlocuteur ce qui ne peut pas être résolu directement."
+      ],
+      "realisation": [
+        { "titre": "Traitement des demandes", "points": [
+          "Prise en charge via le module CSO (Centre de suivi opérationnel) du PGI interne Génius.",
+          "Résolution des incidents courants : mots de passe, imprimantes, Outlook, accès aux dossiers partagés.",
+          "Escalade vers le responsable du support applicatif ou l'équipe de développement pour les problèmes du logiciel métier.",
+          "Suivi jusqu'à la résolution et information de l'utilisateur."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Des demandes formulées de façon imprécise.", "solution": "Poser les bonnes questions (message d'erreur, poste concerné, moment de l'incident) avant de résoudre ou de transmettre." }
+      ],
+      "resultat": "Les incidents simples sont résolus rapidement, les autres sont transmis avec un diagnostic déjà fait.",
+      "apports": "Prioriser selon l'urgence et l'impact, communiquer avec des utilisateurs non techniciens et rédiger des descriptions d'incident précises.",
+      "competences": ["Répondre aux incidents : collecter, suivre et orienter des demandes", "Traiter des demandes concernant les services réseau, système et applicatifs"]
+    },
+
+    {
+      "id": "homelab-proxmox",
+      "categorie": "perso",
+      "icone": "../images/aboutA3.svg",
+      "titre": "Homelab Proxmox & sauvegardes",
+      "description": "Hyperviseur Proxmox VE hébergeant une dizaine de machines virtuelles (disques en miroir), sauvegarde quotidienne sur Proxmox Backup Server, pare-feu OPNsense, switchs HPE administrables et supervision SNMP du réseau.",
+      "tags": ["Proxmox", "PBS", "OPNsense", "SNMP"],
+      "periode": "En continu",
+      "lieu": "Chez moi",
+      "cadre": "Projet personnel",
+      "contexte": [
+        "J'héberge chez moi mes propres services (serveur de jeu, domotique, notes, outils). Il me fallait une infrastructure fiable, sauvegardée et supervisée, comme en entreprise."
+      ],
+      "realisation": [
+        { "titre": "Virtualisation", "points": [
+          "Serveur HP Z420 sous Proxmox VE, disques en miroir ZFS.",
+          "Une dizaine de machines virtuelles Linux et Windows."
+        ]},
+        { "titre": "Sauvegarde", "points": [
+          "Serveur dédié Proxmox Backup Server, sauvegarde automatique de toutes les VM chaque nuit."
+        ]},
+        { "titre": "Réseau et supervision", "points": [
+          "Pare-feu OPNsense.",
+          "Switch cœur HPE 1920-16G et switch PoE HPE 1910-8-PoE+ (borne Wi-Fi, téléphone IP).",
+          "Supervision des switchs en SNMP, accès à distance par VPN WireGuard."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Un disque du pool de stockage s'est mis à faiblir (secteurs illisibles qui se multipliaient).", "solution": "Sauvegarde complète des VM sur disque externe, réinstallation de Proxmox sur un miroir de deux disques sains, puis restauration des 9 machines virtuelles. Le serveur de sauvegarde a été mis en place juste après." },
+        { "probleme": "Sous forte charge, l'hôte disparaissait du réseau (bug connu de la carte réseau Intel e1000e).", "solution": "Désactivation du déchargement TSO/GSO/GRO de la carte au démarrage de l'interface." }
+      ],
+      "resultat": "Une infrastructure qui tourne en continu, avec une sauvegarde quotidienne et une restauration déjà éprouvée en conditions réelles.",
+      "apports": "J'ai vécu une vraie panne disque et une vraie restauration : une sauvegarde n'est utile que si on l'a testée.",
+      "liens": [{ "label": "Schéma 3D de mon infrastructure", "url": "schema_1.html" }, { "label": "Procédure Proxmox", "url": "procedure-viewer.html?path=PROXMOX&type=dir" }]
+    },
+    {
+      "id": "serveur-gta-rp",
+      "categorie": "perso",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Serveur de jeu GTA RP (FiveM)",
+      "description": "Hébergement et administration d'un serveur communautaire FiveM (Qbox) : panneau d'administration web avec double authentification, bot Discord unique remplaçant plusieurs bots, outil web de suivi des tests et des crashs.",
+      "tags": ["FiveM", "Lua", "Docker", "Discord"],
+      "lieu": "Homelab",
+      "cadre": "Projet personnel, communauté de joueurs",
+      "contexte": [
+        "J'administre un serveur de jeu de rôle militaire pour une communauté de joueurs. Il faut le garder stable, le faire évoluer et outiller l'équipe d'administration."
+      ],
+      "realisation": [
+        { "titre": "Serveur", "points": [
+          "Serveur FiveM (framework Qbox) en conteneur, géré par le panneau Pelican.",
+          "Scripts Lua sur mesure : grades, tenues, véhicules, missions."
+        ]},
+        { "titre": "Outils d'administration", "points": [
+          "Panneau web de gestion (joueurs, sanctions, annonces, ressources, restauration des sauvegardes) avec double authentification pour les administrateurs.",
+          "Bot Discord unique qui remplace sept bots (salons vocaux, modération, musique, alertes…).",
+          "Outil web de suivi des tests, des crashs et des signalements, avec connexion par Discord."
+        ]}
+      ],
+      "resultat": "Un serveur suivi par une équipe outillée : moins de bots à maintenir, des actions d'administration tracées et protégées.",
+      "apports": "Gérer un service utilisé par de vrais utilisateurs : stabilité, sauvegardes, droits d'accès et retours des joueurs."
+    },
+    {
+      "id": "home-assistant",
+      "categorie": "perso",
+      "icone": "../images/aboutA1.svg",
+      "titre": "Domotique Home Assistant",
+      "description": "Serveur Home Assistant sous Docker (Ubuntu) avec réseau Zigbee (ZHA) et tableaux de bord de supervision de l'infrastructure (Proxmox, Prometheus).",
+      "tags": ["Home Assistant", "Docker", "Zigbee", "Prometheus"],
+      "lieu": "Chez moi",
+      "cadre": "Projet personnel",
+      "contexte": [
+        "Centraliser la domotique de la maison et, au passage, avoir un tableau de bord et des alertes pour mon infrastructure."
+      ],
+      "realisation": [
+        { "titre": "Domotique", "points": [
+          "Home Assistant en conteneur Docker sur Ubuntu.",
+          "Réseau Zigbee (ZHA) : prises avec mesure de consommation, interrupteurs, boutons."
+        ]},
+        { "titre": "Supervision", "points": [
+          "Lecture des métriques Prometheus : serveurs hors ligne, disque, processeur, mémoire.",
+          "Intégration Proxmox et état des switchs (liens coupés, consommation PoE).",
+          "Notifications sur téléphone en cas de serveur hors ligne ou de disque plein."
+        ]}
+      ],
+      "resultat": "Une seule application pour la maison et l'état de l'infrastructure, avec des alertes automatiques."
+    },
+    {
+      "id": "telephonie-xivo",
+      "categorie": "perso",
+      "icone": "../images/aboutA3.svg",
+      "titre": "Téléphonie IP XiVO",
+      "description": "Mise en place d'un serveur de téléphonie IP XiVO avec poste Yealink alimenté en PoE.",
+      "tags": ["VoIP", "XiVO", "SIP", "PoE"],
+      "lieu": "Homelab",
+      "cadre": "Projet personnel",
+      "contexte": ["Pratiquer chez moi la téléphonie IP vue en formation, avec un vrai poste."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Serveur XiVO virtualisé.",
+          "Poste Yealink en SIP, alimenté par le switch PoE HPE 1910-8-PoE+."
+        ]}
+      ],
+      "resultat": "Un poste téléphonique fonctionnel sur mon propre serveur de téléphonie.",
+      "liens": [{ "label": "Procédure XiVO", "url": "procedure-viewer.html?path=xivo&type=dir" }]
+    },
+    {
+      "id": "synchro-notes",
+      "categorie": "perso",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Synchronisation de notes auto-hébergée",
+      "description": "Base CouchDB auto-hébergée pour synchroniser des notes Obsidian entre PC et téléphone, publiée derrière un reverse proxy HTTPS avec sauvegarde quotidienne.",
+      "tags": ["CouchDB", "Obsidian", "Reverse proxy", "Backup"],
+      "periode": "2026",
+      "lieu": "Homelab",
+      "cadre": "Projet personnel",
+      "contexte": ["Synchroniser mes notes entre PC et iPhone sans dépendre d'un service payant ni confier mes données à un tiers."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "CouchDB en conteneur Docker, avec CORS limité aux applications Obsidian.",
+          "Publication en HTTPS derrière un reverse proxy, avec authentification.",
+          "Script de sauvegarde quotidienne de la base (30 jours gardés) et de restauration."
+        ]}
+      ],
+      "difficultes": [
+        { "probleme": "Une suppression faite sur l'iPhone n'arrivait pas sur le PC.", "solution": "iOS avait suspendu l'application avant l'envoi : les journaux CouchDB montraient qu'aucune requête n'était arrivée. Réglé en rouvrant l'application." }
+      ],
+      "resultat": "Mes notes sont synchronisées sur tous mes appareils et sauvegardées chaque jour."
+    },
+    {
+      "id": "vpn-tailscale",
+      "categorie": "perso",
+      "icone": "../images/aboutA1.svg",
+      "titre": "VPN inter-sites et cloud",
+      "description": "Mise en place d'un VPN sécurisé Tailscale avec failover entre plusieurs sites et intégration avec des services cloud.",
+      "tags": ["Sécurité", "VPN", "Cloud"],
+      "cadre": "Projet personnel",
+      "contexte": ["Relier plusieurs sites et services cloud de façon sécurisée, sans ouvrir de ports."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Réseau privé Tailscale entre plusieurs sites.",
+          "Bascule automatique (failover) entre les sites et intégration de services cloud."
+        ]}
+      ],
+      "resultat": "Des sites reliés par un VPN chiffré, sans exposition directe sur Internet."
+    },
+    {
+      "id": "cloud-nextcloud",
+      "categorie": "perso",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Création d'un Cloud Personnel",
+      "description": "Mise en place d'un cloud privé avec Nextcloud pour le stockage et le partage sécurisé de fichiers.",
+      "tags": ["Cloud", "Nextcloud", "Linux"],
+      "cadre": "Projet personnel",
+      "contexte": ["Stocker et partager mes fichiers sans dépendre d'un service en ligne."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Installation et configuration de Nextcloud.",
+          "Partage sécurisé de fichiers."
+        ]}
+      ],
+      "resultat": "Un cloud privé dont je maîtrise les données."
+    },
+    {
+      "id": "pelican",
+      "categorie": "perso",
+      "icone": "../images/aboutA2.svg",
+      "titre": "Hébergeur local de serveurs de jeux",
+      "description": "Déploiement du panneau Pelican et de ses nœuds pour créer, héberger et administrer des serveurs de jeux en conteneurs Docker.",
+      "tags": ["Hosting", "Pelican", "Docker"],
+      "cadre": "Projet personnel",
+      "contexte": ["Créer et administrer plusieurs serveurs de jeux depuis une seule interface, chacun isolé dans son conteneur."],
+      "realisation": [
+        { "titre": "Mise en place", "points": [
+          "Panneau Pelican et ses nœuds (Wings) sur une VM du homelab.",
+          "Serveurs de jeux en conteneurs Docker, dont le serveur FiveM."
+        ]}
+      ],
+      "resultat": "Un hébergeur de jeux maison, utilisé par le serveur GTA RP.",
+      "liens": [{ "label": "Voir le panneau", "url": "https://panel.skyvault.ovh/" }]
+    }
+  ]
+}

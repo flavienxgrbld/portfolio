@@ -1,124 +1,127 @@
-// Projets page — Project cards loader
+// Page Projets : projets classés en formation / entreprise / perso, chaque carte mène à sa page
 (function() {
     'use strict';
 
-    function creerCarteProjet(projet) {
-        var li = document.createElement('li');
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function creerCarte(projet) {
+        var li = el('li');
         li.style.listStyle = 'none';
 
-        var couleur = projet.couleur || '#1d4ed8';
-        var rgbaColor = couleur.replace('#', '').match(/.{2}/g).map(function(hex) {
-            return parseInt(hex, 16);
-        }).join(', ');
+        var lien = el('a', 'passthrough p-card');
+        lien.href = 'projet.html?id=' + encodeURIComponent(projet.id);
+        lien.setAttribute('aria-label', 'Voir le projet : ' + projet.titre);
 
-        var passthrough = document.createElement('div');
-        passthrough.className = 'passthrough';
-
-        // Icon
-        var iconDiv = document.createElement('div');
-        iconDiv.className = 'icon';
-        var img = document.createElement('img');
+        var iconDiv = el('div', 'icon');
+        var img = el('img');
         img.src = projet.icone || '../images/aboutA1.svg';
-        img.alt = 'Ic\u00f4ne du projet ' + (projet.titre || 'Projet');
+        img.alt = '';
         iconDiv.appendChild(img);
 
-        // Title
-        var titleDiv = document.createElement('div');
-        titleDiv.className = 'text font30 colorWhite bold';
-        var titre = (projet.titre || 'Projet');
-        if (titre.includes(' & ')) {
-            var parts = titre.split(' & ');
-            titleDiv.textContent = parts[0] + ' &';
-            titleDiv.appendChild(document.createElement('br'));
-            titleDiv.appendChild(document.createTextNode(parts[1]));
-        } else {
-            titleDiv.textContent = titre;
-        }
+        var titre = el('div', 'text font30 colorWhite bold', projet.titre);
 
-        // Content container
-        var textA = document.createElement('div');
-        textA.className = 'text-a';
+        var textA = el('div', 'text-a');
+        textA.appendChild(el('div', 'a font16 colorWhite', projet.description || ''));
 
-        // Description
-        var desc = document.createElement('div');
-        desc.className = 'a font16 colorWhite';
-        desc.textContent = projet.description || '';
-        textA.appendChild(desc);
+        var tags = el('div', 'p-tags');
+        (projet.tags || []).forEach(function(tag) { tags.appendChild(el('span', 'p-tag', tag)); });
+        textA.appendChild(tags);
+        textA.appendChild(el('span', 'p-more', 'Voir le projet →'));
 
-        // Tags
-        var tagsContainer = document.createElement('div');
-        tagsContainer.style.marginTop = '1rem';
-        (projet.tags || []).forEach(function(tag) {
-            var tagSpan = document.createElement('span');
-            tagSpan.style.display = 'inline-block';
-            tagSpan.style.padding = '0.3rem 0.8rem';
-            tagSpan.style.margin = '0.3rem';
-            tagSpan.style.background = 'rgba(' + rgbaColor + ', 0.2)';
-            tagSpan.style.borderRadius = '20px';
-            tagSpan.style.fontSize = '14px';
-            tagSpan.style.color = couleur;
-            tagSpan.textContent = tag;
-            tagsContainer.appendChild(tagSpan);
-        });
-        textA.appendChild(tagsContainer);
-
-        // Optional external link
-        if (projet.lien) {
-            var lienDiv = document.createElement('div');
-            lienDiv.style.marginTop = '1.2rem';
-
-            var lienA = document.createElement('a');
-            lienA.href = projet.lien;
-            lienA.target = '_blank';
-            lienA.rel = 'noopener noreferrer';
-            lienA.textContent = '\uD83D\uDD17 Voir le projet';
-            lienA.style.display = 'inline-block';
-            lienA.style.padding = '0.5rem 1.2rem';
-            lienA.style.background = 'rgba(' + rgbaColor + ', 0.2)';
-            lienA.style.color = couleur;
-            lienA.style.borderRadius = '8px';
-            lienA.style.textDecoration = 'none';
-            lienA.style.fontSize = '15px';
-            lienA.style.fontWeight = '600';
-            lienA.style.border = '1px solid ' + couleur;
-            lienA.style.transition = 'all 0.3s ease';
-
-            lienDiv.appendChild(lienA);
-            textA.appendChild(lienDiv);
-        }
-
-        passthrough.appendChild(iconDiv);
-        passthrough.appendChild(titleDiv);
-        passthrough.appendChild(textA);
-        li.appendChild(passthrough);
-
+        lien.appendChild(iconDiv);
+        lien.appendChild(titre);
+        lien.appendChild(textA);
+        li.appendChild(lien);
         return li;
     }
 
-    async function chargerProjets() {
+    function creerSection(cat, projets) {
+        var section = el('section', 'p-section');
+        section.id = cat.id;
+        section.dataset.cat = cat.id;
+
+        var head = el('div', 'p-section-head');
+        var left = el('div');
+        var h = el('h2', 'p-section-title', cat.titre + ' ');
+        h.appendChild(el('span', 'p-count', String(projets.length)));
+        left.appendChild(h);
+        if (cat.sousTitre) left.appendChild(el('p', 'p-section-sub', cat.sousTitre));
+        head.appendChild(left);
+        if (cat.schema) {
+            var a = el('a', 'p-btn', cat.schema.label);
+            a.href = cat.schema.url;
+            head.appendChild(a);
+        }
+        section.appendChild(head);
+
+        var ul = el('ul', 'clearfix dynamic-grid');
+        projets.forEach(function(p) { ul.appendChild(creerCarte(p)); });
+        section.appendChild(ul);
+        return section;
+    }
+
+    function activer(filtre, onglets, sections) {
+        onglets.forEach(function(b) {
+            var on = b.dataset.filtre === filtre;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        sections.forEach(function(s) {
+            s.hidden = !(filtre === 'tous' || s.dataset.cat === filtre);
+        });
+    }
+
+    async function charger() {
         var message = document.getElementById('projets-message');
-        var liste = document.getElementById('liste-projets');
+        var conteneur = document.getElementById('projets-sections');
+        var barre = document.getElementById('projets-filtres');
 
         try {
             var response = await fetch('../json/projets.json');
-            if (!response.ok) {
-                throw new Error('Erreur HTTP ' + response.status);
+            if (!response.ok) throw new Error('Erreur HTTP ' + response.status);
+            var data = await response.json();
+            var categories = data.categories || [];
+            var projets = data.projets || [];
+
+            var sections = [];
+            var onglets = [];
+
+            function ajouterOnglet(id, label, n) {
+                var b = el('button', 'p-filter');
+                b.type = 'button';
+                b.dataset.filtre = id;
+                b.setAttribute('role', 'tab');
+                b.textContent = label + ' ';
+                b.appendChild(el('span', 'p-count', String(n)));
+                barre.appendChild(b);
+                onglets.push(b);
             }
 
-            var projets = await response.json();
-            var items = Array.isArray(projets) ? projets : [];
-
-            liste.innerHTML = '';
-
-            if (items.length === 0) {
-                message.textContent = 'Aucun projet disponible pour le moment.';
-                return;
-            }
-
-            items.forEach(function(projet) {
-                liste.appendChild(creerCarteProjet(projet));
+            ajouterOnglet('tous', 'Tous', projets.length);
+            categories.forEach(function(cat) {
+                var liste = projets.filter(function(p) { return p.categorie === cat.id; });
+                if (!liste.length) return;
+                ajouterOnglet(cat.id, cat.titre, liste.length);
+                var s = creerSection(cat, liste);
+                sections.push(s);
+                conteneur.appendChild(s);
             });
 
+            onglets.forEach(function(b) {
+                b.addEventListener('click', function() {
+                    activer(b.dataset.filtre, onglets, sections);
+                    history.replaceState(null, '', b.dataset.filtre === 'tous' ? location.pathname : '#' + b.dataset.filtre);
+                });
+            });
+
+            var initial = location.hash.replace('#', '');
+            if (!sections.some(function(s) { return s.dataset.cat === initial; })) initial = 'tous';
+            activer(initial, onglets, sections);
             message.style.display = 'none';
         } catch (error) {
             console.error(error);
@@ -127,5 +130,5 @@
         }
     }
 
-    chargerProjets();
+    charger();
 })();
